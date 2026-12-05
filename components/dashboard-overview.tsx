@@ -37,7 +37,7 @@ function StatCard({ icon, value, label, iconBgColor, iconColor, onClick }: StatC
       className={cn(
         "group w-full text-left bg-white rounded-lg sm:rounded-xl border border-[#E5E7EB] shadow-sm transition-all duration-200",
         "px-2.5 py-2 sm:p-5 lg:p-6",
-        onClick && "hover:shadow-md hover:border-[#D4B5A0] active:scale-[0.98] cursor-pointer",
+        onClick && "hover:shadow-md hover:border-[#D9B2A8] active:scale-[0.98] cursor-pointer",
       )}
     >
       <div className="flex items-center sm:items-start gap-2 sm:gap-4">
@@ -83,12 +83,12 @@ export function DashboardOverview({ stats, onNavigate }: DashboardOverviewProps)
         type="button"
         onClick={go("guests")}
         disabled={!onNavigate}
-        className="block w-full text-left bg-white rounded-lg sm:rounded-xl px-3 py-2.5 sm:p-6 shadow-sm border border-[#E5E7EB] enabled:hover:border-[#D4B5A0] enabled:active:scale-[0.99] transition-all"
+        className="block w-full text-left bg-white rounded-lg sm:rounded-xl px-3 py-2.5 sm:p-6 shadow-sm border border-[#E5E7EB] enabled:hover:border-[#D9B2A8] enabled:active:scale-[0.99] transition-all"
       >
         <div className="mb-2 sm:mb-3 flex items-center justify-between gap-2">
           <h2 className="text-xs sm:text-base font-semibold text-[#111827]">RSVP progress</h2>
           <span className="flex items-center gap-1 text-[11px] sm:text-sm text-[#6B7280]">
-            <strong className="text-[#6B4423]">{responded}</strong>/{stats.guestGroups} · {responseRate}%
+            <strong className="text-[#7A4A3C]">{responded}</strong>/{stats.guestGroups} · {responseRate}%
             {onNavigate && <ChevronRight className="h-3.5 w-3.5 text-[#D1D5DB]" />}
           </span>
         </div>
@@ -113,8 +113,8 @@ export function DashboardOverview({ stats, onNavigate }: DashboardOverviewProps)
           icon={<Users />}
           value={stats.guestGroups}
           label="Guest Groups"
-          iconBgColor="bg-[#D4B5A0]/20"
-          iconColor="text-[#8B6F47]"
+          iconBgColor="bg-[#D9B2A8]/20"
+          iconColor="text-[#A0785E]"
           onClick={go("guests")}
         />
         <StatCard

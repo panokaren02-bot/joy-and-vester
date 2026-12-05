@@ -1,6 +1,6 @@
 /**
  * Gallery section + full gallery page — edit in dashboard → Page Content → Gallery.
- * The photos below are placeholders from public/mobile-background; replace them with
+ * The photos below come from public/gallery; replace them with
  * Upload or "Choose photo" on each photo.
  */
 
@@ -25,14 +25,14 @@ export interface GalleryContent {
   }
 }
 
-const photo = (n: number): GalleryPhoto => ({ image: `/mobile-background/couples (${n}).webp`, caption: "" })
+const photo = (n: string): GalleryPhoto => ({ image: `/gallery/IMG_${n}.jpg`, caption: "" })
 
 export const DEFAULT_GALLERY: GalleryContent = {
   title: "Gallery",
   subtitle: "our favorite moments",
   description:
     "From our first chapter to this beautiful season of commitment — every moment has been a testament to love, faith, and grace.",
-  photos: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(photo),
+  photos: ["0545", "0344", "0212", "7592", "7526", "0583", "0320", "0105", "0402", "7620", "0340"].map(photo),
   fullGallery: {
     show: true,
     buttonLabel: "View Full Gallery",

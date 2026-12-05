@@ -68,9 +68,9 @@ export const siteConfig = {
     time: "1:30 PM",
     venue: "Mary Mediatrix of All Grace Parish of Ichon",
     tagline: "are getting married!",
-    theme: "A classic chandelier wedding. Motif Colors: Dusty Pink, Champagne White and Ivory",
-    // Blush Veil, Petal Haze, Rose Dust, Cameo Pink, Vintage Rose, Berry Rose, Dusk Bloom, Champagne White, Ivory
-    motif: "#F7C8D4, #F2A7B9, #E8899A, #D6668A, #B5486A, #8E3355, #5E1D35, #F3E5D0, #FFFDF4",
+    theme: "A classic chandelier wedding. Motif Colors: Dusty Blush, Muted Rose, Champagne and Neutrals",
+    // Dusty Blush, Muted Rose, Petal, Champagne, Gold Foil, Bronze, Ivory
+    motif: "#D9A9A6, #E8C4BE, #F8E8E3, #F0DCC6, #B08348, #9A6B3A, #FFFAF5",
   },
   proposal: {
     // Use "Maid of Honor" for unmarried, "Matron of Honor" for married
@@ -127,8 +127,9 @@ export const siteConfig = {
     time: "1:30 PM",
     entourageTime: "12:30 PM",
     guestsTime: "1:00 PM",
-    // made from public/Details/ceremony (3).jpg, (2).jpg, (1).jpg by `pnpm images:webp`
-    image: ["/images/ceremony1-d.webp", "/images/ceremony2-d.webp", "/images/ceremony3-d.webp"],
+    // made from public/Details/ceremony (2).jpg, (1).jpg by `pnpm images:webp`
+    // (ceremony1-d.webp, from ceremony (3).jpg, is filtered out)
+    image: ["/images/ceremony2-d.webp", "/images/ceremony3-d.webp"],
   },
   // Details section layout, attire guide and gentle reminders — edit in dashboard → Page Content → Details
   detailsSection: DEFAULT_DETAILS_SECTION,
@@ -179,7 +180,7 @@ export const siteConfig = {
       label: "Guests",
       description: "Formal attire and formal dress.",
       image: "",
-      palette: ["#F7C8D4", "#F2A7B9", "#E8899A", "#D6668A", "#F3E5D0"],
+      palette: ["#D9A9A6", "#E8C4BE", "#F0DCC6", "#D8B98C"],
     },
     paletteNote:
       "To create a cohesive and elegant celebration, we kindly encourage our guests to follow the suggested color palette above. To allow our wedding party to be easily distinguished, we respectfully ask that guests refrain from wearing white or black, as these colors are reserved for the couple and the wedding party.",

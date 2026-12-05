@@ -9,7 +9,7 @@ import { splitVenueLines } from '@/lib/utils';
 import { InviteParticles } from '@/components/loader/InviteParticles';
 import { TitleArt } from '@/components/title-art';
 import { SceneBackdrop } from '@/components/scene-backdrop';
-import { normalizeLoadingScreen } from '@/lib/intro-content';
+import { colorVars, normalizeLoadingScreen } from '@/lib/intro-content';
 import './loading-screen.css';
 
 interface LoadingScreenProps {
@@ -148,7 +148,10 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete, onFade
         duration: reduceMotion ? 0.2 : FADE_OUT_MS / 1000,
         ease: entryEase,
       }}
-      style={{ pointerEvents: fadeOut ? 'none' : 'auto' }}
+      style={{
+        pointerEvents: fadeOut ? 'none' : 'auto',
+        ...(colorVars({ '--loading-accent': c.colors.text, '--loading-monogram': c.colors.monogram }) as CSSProperties),
+      }}
     >
       {/* Background: marquee photos, plain colours or a slideshow (dashboard → Loading Screen) */}
       <SceneBackdrop bg={c.backdrop} />

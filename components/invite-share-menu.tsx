@@ -134,7 +134,7 @@ const APPS: ShareApp[] = [
     id: "link",
     label: "Copy link",
     Icon: Link2,
-    color: "bg-[#8B6F47]",
+    color: "bg-[#A0785E]",
     build: ({ url }) => ({ kind: "copy", copyText: url, hint: "Proposal link copied." }),
   },
   {
@@ -212,7 +212,7 @@ export function InviteShareMenu({ message, url, subject }: { message: string; ur
         aria-haspopup="dialog"
         className={cn(
           "inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-4 text-xs font-semibold transition-colors sm:text-sm",
-          open ? "border-[#A67C52] bg-[#FFF8F0] text-[#6B4423]" : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-gray-50",
+          open ? "border-[#B07E5E] bg-[#FDF3EF] text-[#7A4A3C]" : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-gray-50",
         )}
       >
         <Send className="h-3.5 w-3.5 shrink-0" /> Share
@@ -247,7 +247,7 @@ export function InviteShareMenu({ message, url, subject }: { message: string; ur
               </li>
             ))}
           </ul>
-          {hint && <p className="mt-2 rounded-md bg-[#FFF8F0] px-2 py-1.5 text-center text-[11px] text-[#6B4423]">{hint}</p>}
+          {hint && <p className="mt-2 rounded-md bg-[#FDF3EF] px-2 py-1.5 text-center text-[11px] text-[#7A4A3C]">{hint}</p>}
         </div>
       )}
     </>

@@ -18,9 +18,9 @@ import {
 } from "@/lib/love-story-content"
 
 const inputClass =
-  "block w-full min-w-0 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+  "block w-full min-w-0 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#B07E5E]"
 const labelClass = "mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#4B5563]"
-const iconBtn = "flex h-7 w-7 items-center justify-center rounded-md text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#6B4423] disabled:opacity-30"
+const iconBtn = "flex h-7 w-7 items-center justify-center rounded-md text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#7A4A3C] disabled:opacity-30"
 
 const BLANK_CHAPTER: StoryChapter = {
   title: "",
@@ -95,7 +95,7 @@ function ChapterEditor({ c, onChange }: { c: StoryChapter; onChange: (c: StoryCh
     <div className="space-y-4">
       <div>
         <span className={labelClass}>
-          <ImageIcon className="h-3.5 w-3.5 text-[#A67C52]" /> Photo <InfoTip path="loveStory.chapters.image" />
+          <ImageIcon className="h-3.5 w-3.5 text-[#B07E5E]" /> Photo <InfoTip path="loveStory.chapters.image" />
         </span>
         <AssetField value={c.image} onChange={(v) => set({ image: v })} kind="image" prefer="portrait" />
         {/* Photo height: a tall frame for portrait photos, shorter for wide ones */}
@@ -113,7 +113,7 @@ function ChapterEditor({ c, onChange }: { c: StoryChapter; onChange: (c: StoryCh
                   aria-pressed={on}
                   className={cn(
                     "flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors",
-                    on ? "border-[#A67C52] bg-[#FFF8F0] text-[#6B4423]" : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-gray-50",
+                    on ? "border-[#B07E5E] bg-[#FDF3EF] text-[#7A4A3C]" : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-gray-50",
                   )}
                 >
                   {/* tiny frame showing the shape */}
@@ -128,7 +128,7 @@ function ChapterEditor({ c, onChange }: { c: StoryChapter; onChange: (c: StoryCh
 
       <label className="block">
         <span className={labelClass}>
-          <Type className="h-3.5 w-3.5 text-[#A67C52]" /> Title <span className="font-normal text-[#9CA3AF]">(optional)</span>
+          <Type className="h-3.5 w-3.5 text-[#B07E5E]" /> Title <span className="font-normal text-[#9CA3AF]">(optional)</span>
         </span>
         <input className={inputClass} value={c.title} onChange={(e) => set({ title: e.target.value })} placeholder="e.g. Where It All Began" />
       </label>
@@ -151,9 +151,9 @@ function ChapterEditor({ c, onChange }: { c: StoryChapter; onChange: (c: StoryCh
         />
       </label>
 
-      <div className="rounded-lg border border-[#F3E8DC] bg-white p-3">
+      <div className="rounded-lg border border-[#F5E4DF] bg-white p-3">
         <span className={labelClass}>
-          <Paintbrush className="h-3.5 w-3.5 text-[#A67C52]" /> Background <InfoTip path="loveStory.chapters.background" />
+          <Paintbrush className="h-3.5 w-3.5 text-[#B07E5E]" /> Background <InfoTip path="loveStory.chapters.background" />
         </span>
         <div className="mb-3 inline-flex rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-0.5">
           {(
@@ -167,7 +167,7 @@ function ChapterEditor({ c, onChange }: { c: StoryChapter; onChange: (c: StoryCh
               key={id}
               type="button"
               onClick={() => set({ background: id })}
-              className={cn("rounded-md px-3 py-1.5 text-xs font-semibold", c.background === id ? "bg-white text-[#6B4423] shadow-sm" : "text-[#6B7280] hover:text-[#6B4423]")}
+              className={cn("rounded-md px-3 py-1.5 text-xs font-semibold", c.background === id ? "bg-white text-[#7A4A3C] shadow-sm" : "text-[#6B7280] hover:text-[#7A4A3C]")}
             >
               {label}
             </button>
@@ -184,7 +184,7 @@ function ChapterEditor({ c, onChange }: { c: StoryChapter; onChange: (c: StoryCh
                 Darken image (so text is readable)
                 <span className="font-normal tabular-nums text-[#9CA3AF]">{c.overlay}%</span>
               </span>
-              <input type="range" min={0} max={80} step={5} value={c.overlay} onChange={(e) => set({ overlay: Number(e.target.value) })} className="w-full accent-[#A67C52]" />
+              <input type="range" min={0} max={80} step={5} value={c.overlay} onChange={(e) => set({ overlay: Number(e.target.value) })} className="w-full accent-[#B07E5E]" />
             </label>
           </div>
         )}
@@ -195,7 +195,7 @@ function ChapterEditor({ c, onChange }: { c: StoryChapter; onChange: (c: StoryCh
             <button
               type="button"
               onClick={() => set({ textColor: "" })}
-              className={cn("rounded-md border px-2.5 py-1.5 text-xs font-semibold", !c.textColor ? "border-[#A67C52] bg-[#FFF8F0] text-[#6B4423]" : "border-[#E5E7EB] text-[#6B7280]")}
+              className={cn("rounded-md border px-2.5 py-1.5 text-xs font-semibold", !c.textColor ? "border-[#B07E5E] bg-[#FDF3EF] text-[#7A4A3C]" : "border-[#E5E7EB] text-[#6B7280]")}
             >
               Automatic
             </button>
@@ -231,7 +231,7 @@ export function LoveStoryEditor({ value, onChange }: { value: Json; onChange: (v
   return (
     <div className="space-y-4">
       {/* Header + layout */}
-      <section className="rounded-xl border border-[#EADCCB] bg-[#FFFCF8] p-3 sm:p-4">
+      <section className="rounded-xl border border-[#EED5CF] bg-[#FFFAF7] p-3 sm:p-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block">
             <span className={labelClass}>Title <InfoTip path="loveStory.title" /></span>
@@ -244,7 +244,7 @@ export function LoveStoryEditor({ value, onChange }: { value: Json; onChange: (v
         </div>
 
         <h4 className="mb-2 mt-4 flex items-center gap-2 text-xs font-semibold text-[#4B5563]">
-          <LayoutTemplate className="h-3.5 w-3.5 text-[#A67C52]" /> Layout <InfoTip path="loveStory.layout" />
+          <LayoutTemplate className="h-3.5 w-3.5 text-[#B07E5E]" /> Layout <InfoTip path="loveStory.layout" />
         </h4>
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {STORY_LAYOUTS.map((l) => {
@@ -255,13 +255,13 @@ export function LoveStoryEditor({ value, onChange }: { value: Json; onChange: (v
                 type="button"
                 onClick={() => save({ layout: l.id as StoryLayout })}
                 aria-pressed={active}
-                className={cn("rounded-lg border bg-white p-2 text-left transition-all hover:shadow-md", active ? "border-[#A67C52] ring-2 ring-[#A67C52]/25" : "border-[#E5E7EB]")}
+                className={cn("rounded-lg border bg-white p-2 text-left transition-all hover:shadow-md", active ? "border-[#B07E5E] ring-2 ring-[#B07E5E]/25" : "border-[#E5E7EB]")}
               >
                 <span className="flex flex-col gap-1">
                   {[0, 1, 2].map((row) => (
                     <span key={row} className={cn("flex h-3 gap-1", imageSide(l.id, row) === "right" && "flex-row-reverse")}>
-                      <span className="w-1/3 rounded-sm bg-[#C9A983]" />
-                      <span className="flex-1 rounded-sm bg-[#F3E8DC]" />
+                      <span className="w-1/3 rounded-sm bg-[#CFA597]" />
+                      <span className="flex-1 rounded-sm bg-[#F5E4DF]" />
                     </span>
                   ))}
                 </span>
@@ -275,7 +275,7 @@ export function LoveStoryEditor({ value, onChange }: { value: Json; onChange: (v
 
       {/* Chapters */}
       <section>
-        <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#6B4423]">
+        <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#7A4A3C]">
           Chapters <span className="font-normal text-[#9CA3AF]">({story.chapters.filter((c) => !c.hidden).length} shown)</span>
           <InfoTip path="loveStory.chapters" />
         </h4>
@@ -338,16 +338,16 @@ export function LoveStoryEditor({ value, onChange }: { value: Json; onChange: (v
             setChapters([...story.chapters, { ...BLANK_CHAPTER }])
             setOpen(story.chapters.length)
           }}
-          className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-2 text-xs font-semibold text-[#A67C52] hover:border-[#A67C52] hover:bg-[#FFF8F0]"
+          className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-2 text-xs font-semibold text-[#B07E5E] hover:border-[#B07E5E] hover:bg-[#FDF3EF]"
         >
           <Plus className="h-3.5 w-3.5" /> Add chapter
         </button>
       </section>
 
       {/* Closing quote */}
-      <section className={cn("rounded-xl border bg-[#FFFCF8] p-3 sm:p-4", story.quote.show ? "border-[#EADCCB]" : "border-dashed border-[#D1D5DB]")}>
-        <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#6B4423]">
-          <Quote className="h-4 w-4 text-[#A67C52]" /> Closing quote <InfoTip path="loveStory.quote" />
+      <section className={cn("rounded-xl border bg-[#FFFAF7] p-3 sm:p-4", story.quote.show ? "border-[#EED5CF]" : "border-dashed border-[#D1D5DB]")}>
+        <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#7A4A3C]">
+          <Quote className="h-4 w-4 text-[#B07E5E]" /> Closing quote <InfoTip path="loveStory.quote" />
           <span className="ml-auto">
             <EyeToggle size="md" visible={story.quote.show} onToggle={() => save({ quote: { ...story.quote, show: !story.quote.show } })} />
           </span>
@@ -359,12 +359,12 @@ export function LoveStoryEditor({ value, onChange }: { value: Json; onChange: (v
       </section>
 
       {/* Decorations */}
-      <details className="group rounded-xl border border-[#EADCCB] bg-[#FFFCF8]">
-        <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-sm font-semibold text-[#6B4423] sm:px-4">
+      <details className="group rounded-xl border border-[#EED5CF] bg-[#FFFAF7]">
+        <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-sm font-semibold text-[#7A4A3C] sm:px-4">
           Corner decorations <InfoTip path="loveStory.decorations" />
-          <ChevronDown className="ml-auto h-4 w-4 text-[#A67C52] transition-transform group-open:rotate-180" />
+          <ChevronDown className="ml-auto h-4 w-4 text-[#B07E5E] transition-transform group-open:rotate-180" />
         </summary>
-        <div className="grid gap-4 border-t border-[#F3E8DC] p-3 sm:grid-cols-2 sm:p-4">
+        <div className="grid gap-4 border-t border-[#F5E4DF] p-3 sm:grid-cols-2 sm:p-4">
           {(["topLeft", "topRight", "bottomLeft", "bottomRight"] as const).map((k) => (
             <div key={k}>
               <span className={labelClass}>{{ topLeft: "Top left", topRight: "Top right", bottomLeft: "Bottom left", bottomRight: "Bottom right" }[k]}</span>

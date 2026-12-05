@@ -386,7 +386,7 @@ export function ProposalDashboard() {
           <Link
             href="/"
             target="_blank"
-            className="flex h-8 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#6B4423] hover:bg-[#FFF8F0] sm:h-9 sm:px-3 sm:text-sm"
+            className="flex h-8 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#7A4A3C] hover:bg-[#FDF3EF] sm:h-9 sm:px-3 sm:text-sm"
             title="Preview site"
             aria-label="Preview site"
           >
@@ -395,7 +395,7 @@ export function ProposalDashboard() {
           </Link>
           <button
             onClick={openNewRole}
-            className="flex h-8 items-center gap-1 rounded-lg bg-gradient-to-r from-[#8B6F47] to-[#6B5335] px-2.5 text-xs font-semibold text-white shadow-sm sm:h-9 sm:px-3 sm:text-sm"
+            className="flex h-8 items-center gap-1 rounded-lg bg-gradient-to-r from-[#A0785E] to-[#6E4E46] px-2.5 text-xs font-semibold text-white shadow-sm sm:h-9 sm:px-3 sm:text-sm"
           >
             <Plus className="h-3.5 w-3.5" /> New role
           </button>
@@ -422,23 +422,23 @@ export function ProposalDashboard() {
       {/* Stats strip */}
       <div className="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[11px] text-[#6B7280] sm:text-sm">
         <span className="inline-flex items-center gap-1">
-          <Users className="h-3.5 w-3.5 text-[#A67C52]" />
-          <strong className="text-sm text-[#8B6F47] sm:text-base">{isCountsLoading ? "…" : filledEntourageCount}</strong>
+          <Users className="h-3.5 w-3.5 text-[#B07E5E]" />
+          <strong className="text-sm text-[#A0785E] sm:text-base">{isCountsLoading ? "…" : filledEntourageCount}</strong>
           <span className="hidden min-[380px]:inline">entourage</span>
           <span className="min-[380px]:hidden">ent.</span>
           <span className="text-[#9CA3AF]">/ {entourageSlots}</span>
         </span>
         <span className="h-4 w-px bg-[#E5E7EB]" aria-hidden />
         <span className="inline-flex items-center gap-1">
-          <Crown className="h-3.5 w-3.5 text-[#A67C52]" />
-          <strong className="text-sm text-[#8B6F47] sm:text-base">{isCountsLoading ? "…" : filledSponsorCount}</strong>
+          <Crown className="h-3.5 w-3.5 text-[#B07E5E]" />
+          <strong className="text-sm text-[#A0785E] sm:text-base">{isCountsLoading ? "…" : filledSponsorCount}</strong>
           sponsors
           <span className="text-[#9CA3AF]">/ {sponsorSlots}</span>
         </span>
         <span className="h-4 w-px bg-[#E5E7EB]" aria-hidden />
         <span className="inline-flex items-center gap-1">
-          <Link2 className="h-3.5 w-3.5 text-[#A67C52]" />
-          <strong className="text-sm text-[#8B6F47] sm:text-base">{visibleRoles.length}</strong> links
+          <Link2 className="h-3.5 w-3.5 text-[#B07E5E]" />
+          <strong className="text-sm text-[#A0785E] sm:text-base">{visibleRoles.length}</strong> links
         </span>
       </div>
 
@@ -454,11 +454,11 @@ export function ProposalDashboard() {
                 aria-selected={active}
                 onClick={() => setCategoryTab(tab)}
                 className={`flex h-8 items-center justify-center gap-1 whitespace-nowrap rounded-md px-2 text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs ${
-                  active ? "bg-[#FFF8F0] text-[#6B4423] shadow-sm ring-1 ring-[#F3E5CF]" : "text-[#6B7280]"
+                  active ? "bg-[#FDF3EF] text-[#7A4A3C] shadow-sm ring-1 ring-[#F4E0D8]" : "text-[#6B7280]"
                 }`}
               >
                 {tab === "all" ? "All" : tab === "Principal Sponsor" ? "Sponsors" : tab}
-                <span className={`rounded-full px-1.5 text-[10px] ${active ? "bg-[#A67C52] text-white" : "bg-[#F3F4F6]"}`}>
+                <span className={`rounded-full px-1.5 text-[10px] ${active ? "bg-[#B07E5E] text-white" : "bg-[#F3F4F6]"}`}>
                   {counts[tab]}
                 </span>
               </button>
@@ -472,7 +472,7 @@ export function ProposalDashboard() {
             placeholder="Search role..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-3 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#A67C52]"
+            className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-3 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#B07E5E]"
           />
         </div>
       </div>
@@ -501,7 +501,7 @@ export function ProposalDashboard() {
                         {role.source === "custom" ? "New" : "Edited"}
                       </span>
                     )}
-                    <span className="rounded-full border border-[#F3E5CF] bg-[#FFF8F0] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#8B6F47]">
+                    <span className="rounded-full border border-[#F4E0D8] bg-[#FDF3EF] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#A0785E]">
                       {role.category === "Principal Sponsor" ? "Sponsor" : role.category}
                     </span>
                   </div>
@@ -513,14 +513,14 @@ export function ProposalDashboard() {
                 <div className="mt-2 flex items-center gap-1.5 border-t border-[#F3F4F6] pt-2">
                   <button
                     onClick={() => openInviteModal(role)}
-                    className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md bg-gradient-to-r from-[#8B6F47] to-[#6B5335] text-xs font-semibold text-white shadow-sm active:scale-[0.98]"
+                    className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md bg-gradient-to-r from-[#A0785E] to-[#6E4E46] text-xs font-semibold text-white shadow-sm active:scale-[0.98]"
                   >
                     <Send className="h-3.5 w-3.5" /> Invite
                   </button>
                   <button
                     onClick={() => handleCopyLink(role.id)}
                     className={`flex h-8 items-center justify-center gap-1 rounded-md border px-2.5 text-xs font-medium transition-colors ${
-                      isCopied ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-[#E5E7EB] bg-white text-[#6B4423]"
+                      isCopied ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-[#E5E7EB] bg-white text-[#7A4A3C]"
                     }`}
                     aria-label={`Copy ${role.title} link`}
                   >
@@ -530,7 +530,7 @@ export function ProposalDashboard() {
                   <Link
                     href={`/will-you-be-proposal/${role.id}`}
                     target="_blank"
-                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#6B7280] hover:text-[#6B4423]"
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#6B7280] hover:text-[#7A4A3C]"
                     aria-label={`Open ${role.title} proposal page`}
                     title="Open proposal page"
                   >
@@ -538,7 +538,7 @@ export function ProposalDashboard() {
                   </Link>
                   <button
                     onClick={() => openEditRole(role)}
-                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#6B7280] hover:text-[#6B4423]"
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#6B7280] hover:text-[#7A4A3C]"
                     aria-label={`Edit ${role.title} role`}
                     title="Edit role"
                   >
@@ -571,7 +571,7 @@ export function ProposalDashboard() {
             <button
               type="button"
               onClick={handleCopyInviteText}
-              className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#8B6F47] to-[#6B5335] px-4 text-xs font-semibold text-white shadow-sm hover:from-[#6B5335] hover:to-[#8B6F47] sm:text-sm"
+              className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#A0785E] to-[#6E4E46] px-4 text-xs font-semibold text-white shadow-sm hover:from-[#6E4E46] hover:to-[#A0785E] sm:text-sm"
             >
               {copiedInviteText ? <Check className="h-3.5 w-3.5 shrink-0" /> : <Copy className="h-3.5 w-3.5 shrink-0" />}
               {copiedInviteText ? "Copied!" : "Copy"}
@@ -611,7 +611,7 @@ export function ProposalDashboard() {
                       setMessageEdited(false)
                     }}
                     className={`h-7 flex-1 whitespace-nowrap rounded-full border px-2 text-[11px] font-semibold transition-colors ${
-                      active ? "border-[#A67C52] bg-[#A67C52] text-white" : "border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#A67C52]/50"
+                      active ? "border-[#B07E5E] bg-[#B07E5E] text-white" : "border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#B07E5E]/50"
                     }`}
                   >
                     {t.label}
@@ -641,7 +641,7 @@ export function ProposalDashboard() {
             <button
               type="button"
               onClick={() => setShowNoteField(true)}
-              className="-mt-1 text-[11px] font-semibold text-[#A67C52] hover:underline"
+              className="-mt-1 text-[11px] font-semibold text-[#B07E5E] hover:underline"
             >
               + Add a personal note
             </button>
@@ -659,7 +659,7 @@ export function ProposalDashboard() {
                 <button
                   type="button"
                   onClick={() => setMessageEdited(false)}
-                  className="shrink-0 text-[11px] font-semibold text-[#A67C52] hover:underline"
+                  className="shrink-0 text-[11px] font-semibold text-[#B07E5E] hover:underline"
                 >
                   Reset
                 </button>
@@ -707,7 +707,7 @@ export function ProposalDashboard() {
             <span className="inline-flex items-center gap-1.5">
               <EyeOff className="h-3.5 w-3.5" /> Hidden roles ({hiddenRoles.length})
             </span>
-            <span className="text-[11px] text-[#A67C52]">{showHiddenRoles ? "Hide" : "Show"}</span>
+            <span className="text-[11px] text-[#B07E5E]">{showHiddenRoles ? "Hide" : "Show"}</span>
           </button>
           {showHiddenRoles && (
             <ul className="mt-2 divide-y divide-[#F3F4F6]">
@@ -724,7 +724,7 @@ export function ProposalDashboard() {
                         flashRoleNotice(`“${role.title}” restored`)
                       }
                     }}
-                    className="flex h-7 shrink-0 items-center gap-1 rounded-md border border-[#E5E7EB] px-2 text-[11px] font-medium text-[#6B4423] disabled:opacity-50"
+                    className="flex h-7 shrink-0 items-center gap-1 rounded-md border border-[#E5E7EB] px-2 text-[11px] font-medium text-[#7A4A3C] disabled:opacity-50"
                   >
                     <RotateCcw className="h-3 w-3" /> Restore
                   </button>
@@ -830,7 +830,7 @@ export function ProposalDashboard() {
                       })
                     }
                     className={`h-8 rounded-md border text-xs font-semibold ${
-                      active ? "border-[#A67C52] bg-[#A67C52] text-white" : "border-[#E5E7EB] bg-white text-[#6B7280]"
+                      active ? "border-[#B07E5E] bg-[#B07E5E] text-white" : "border-[#E5E7EB] bg-white text-[#6B7280]"
                     }`}
                   >
                     {c === "Principal Sponsor" ? "Principal sponsor" : "Entourage"}
@@ -857,7 +857,7 @@ export function ProposalDashboard() {
                       aria-checked={active}
                       onClick={() => setRoleForm({ ...roleForm, type: o.v })}
                       className={`h-8 rounded-md border text-xs font-semibold ${
-                        active ? "border-[#A67C52] bg-[#FFF8F0] text-[#6B4423]" : "border-[#E5E7EB] bg-white text-[#6B7280]"
+                        active ? "border-[#B07E5E] bg-[#FDF3EF] text-[#7A4A3C]" : "border-[#E5E7EB] bg-white text-[#6B7280]"
                       }`}
                     >
                       {o.l}
@@ -913,7 +913,7 @@ export function ProposalDashboard() {
                   setRoleEditor(null)
                 }
               }}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#A67C52] hover:underline disabled:opacity-50"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B07E5E] hover:underline disabled:opacity-50"
             >
               <RotateCcw className="h-3 w-3" /> Reset to the default wording
             </button>
@@ -950,7 +950,7 @@ export function ProposalDashboard() {
 
       {/* Tip */}
       <p className="flex items-start gap-2 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2 text-[11px] leading-relaxed text-[#6B7280] sm:text-xs">
-        <Heart className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A67C52]" />
+        <Heart className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B07E5E]" />
         When someone accepts, their name fills the next open spot for that role and shows up in your Entourage tab.
       </p>
     </div>

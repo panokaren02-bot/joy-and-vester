@@ -1,11 +1,11 @@
 /* ── Design tokens ── */
 .env-invite-screen {
-  /* Envelope — fixed coral orange */
-  --env-envelope: #E76A32;
-  --env-base: #E76A32;
-  --env-highlight: color-mix(in srgb, #E76A32 74%, white);
-  --env-shadow: color-mix(in srgb, #E76A32 68%, #4a2210);
-  --env-fold: color-mix(in srgb, #E76A32 52%, #8f3a18);
+  /* Envelope — dusty blush */
+  --env-envelope: #DDA59E;
+  --env-base: #DDA59E;
+  --env-highlight: color-mix(in srgb, #DDA59E 74%, white);
+  --env-shadow: color-mix(in srgb, #DDA59E 68%, #6a3a2a);
+  --env-fold: color-mix(in srgb, #DDA59E 52%, #9a5a48);
 
   /* UI + surfaces — from globals motif palette */
   --env-ui-brand: var(--color-motif-deep);
@@ -13,17 +13,17 @@
   --env-text: var(--color-welcome-text);
   --env-text-soft: var(--color-welcome-text-soft);
   /* Text under the envelope sits on the floral backdrop: deep wine rose + cream halo */
-  --env-copy-ink: color-mix(in srgb, var(--color-motif-deep) 62%, #3a0e1d);
+  --env-copy-ink: color-mix(in srgb, var(--color-motif-deep) 62%, #3a2410);
   --env-copy-halo:
     0 0 2px color-mix(in srgb, var(--color-motif-cream) 95%, transparent),
     0 0 10px color-mix(in srgb, var(--color-motif-cream) 85%, transparent),
     0 0 18px color-mix(in srgb, var(--color-motif-cream) 70%, transparent);
-  --env-wax: #F8C454;
-  --env-seal-light: color-mix(in srgb, #F8C454 78%, white);
-  --env-seal-gold: #F8C454;
-  --env-seal-mid: color-mix(in srgb, #F8C454 82%, #c89820);
-  --env-seal-deep: color-mix(in srgb, #F8C454 68%, #a87818);
-  --env-seal-shadow: color-mix(in srgb, #F8C454 48%, #6a5010);
+  --env-wax: #C08A5B;
+  --env-seal-light: color-mix(in srgb, #C08A5B 78%, white);
+  --env-seal-gold: #C08A5B;
+  --env-seal-mid: color-mix(in srgb, #C08A5B 82%, #7a4020);
+  --env-seal-deep: color-mix(in srgb, #C08A5B 68%, #5a2a10);
+  --env-seal-shadow: color-mix(in srgb, #C08A5B 48%, #2a1206);
   --env-paper: var(--color-motif-soft);
   --env-gold: var(--color-welcome-green);
   --env-ivory: var(--color-motif-cream);
@@ -1227,21 +1227,21 @@
   z-index: var(--z-seal);
 }
 
-/* ── Hint ── */
+/* ── Hint (below the envelope, clear of its shadow) ── */
 .env-invite-hint {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
   display: block;
-  margin: clamp(0.65rem, 2dvh, 1rem) 0 0;
+  margin: clamp(1.6rem, 4.5dvh, 2.4rem) 0 0;
   text-align: center;
   font-family: "Cinzel", serif;
   font-size: clamp(0.62rem, 2.2vw, 0.8rem);
-  font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--env-text-soft);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: var(--env-hint-ink, #7A2338); /* burgundy */
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
   transition:
     opacity 0.35s ease,
     max-height 0.35s ease,
@@ -1358,17 +1358,17 @@
   letter-spacing: 0.24em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--env-ivory);
-  background: var(--color-welcome-green);
+  color: var(--env-btn-ink, var(--env-ivory));
+  background: var(--env-btn-bg, var(--color-welcome-green));
   border: 1px solid color-mix(in srgb, var(--env-gold) 38%, transparent);
-  box-shadow: 0 8px 22px color-mix(in srgb, var(--color-welcome-green) 20%, transparent);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--env-btn-bg, var(--color-welcome-green)) 20%, transparent);
   cursor: pointer;
   transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .env-invite-enter-btn:hover {
-  background: color-mix(in srgb, var(--color-welcome-green) 88%, black);
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--color-welcome-green) 28%, transparent);
+  background: color-mix(in srgb, var(--env-btn-bg, var(--color-welcome-green)) 88%, black);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--env-btn-bg, var(--color-welcome-green)) 28%, transparent);
 }
 
 .env-invite-enter-btn:focus-visible {
@@ -1438,7 +1438,7 @@
   }
 
   .env-invite-hint {
-    margin-top: clamp(0.55rem, 1.75dvh, 0.9rem);
+    margin-top: clamp(1.3rem, 3.5dvh, 1.9rem);
     letter-spacing: 0.14em;
   }
 
@@ -1573,12 +1573,18 @@
 .env-invite-seal-btn--image .env-invite-seal-emboss {
   display: none;
 }
+/* uploaded seal: a larger box (and tap area), centred on the flap point */
+.env-invite-seal-wrap--image {
+  width: calc(var(--env-seal-size) * 1.4);
+  height: calc(var(--env-seal-size) * 1.4);
+}
 .env-invite-seal-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
 }
 
@@ -1586,7 +1592,7 @@
 .env-invite-seal-monogram-mask {
   position: absolute;
   inset: 0;
-  background-color: var(--env-seal-monogram, #5b1f2e);
+  background-color: var(--env-seal-monogram, #7a4e2c);
   -webkit-mask: var(--env-seal-monogram-image) center / contain no-repeat;
   mask: var(--env-seal-monogram-image) center / contain no-repeat;
   opacity: 0.92;

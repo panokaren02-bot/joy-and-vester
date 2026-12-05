@@ -6,7 +6,7 @@
 }
 
 .loading-screen__brand-mask {
-  background-color: var(--loading-accent);
+  background-color: var(--loading-monogram, var(--loading-accent));
   -webkit-mask-image: var(--brand-mask-image);
   mask-image: var(--brand-mask-image);
   -webkit-mask-repeat: no-repeat;

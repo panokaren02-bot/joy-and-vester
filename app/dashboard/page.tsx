@@ -489,25 +489,25 @@ export default function DashboardPage() {
     const groom = siteConfig.couple.groomNickname || siteConfig.couple.groom
     const bride = siteConfig.couple.brideNickname || siteConfig.couple.bride
     return (
-      <div className="min-h-[100dvh] bg-gradient-to-br from-[#FFF8F0] via-[#FBF6EE] to-[#F5F5F0] flex items-center justify-center px-4 py-8">
+      <div className="min-h-[100dvh] bg-gradient-to-br from-[#FDF3EF] via-[#FBF3EF] to-[#F5F5F0] flex items-center justify-center px-4 py-8">
         <div className="w-full max-w-sm sm:max-w-md">
           <div className="bg-white rounded-2xl px-5 py-7 sm:p-8 shadow-xl border border-[#E5E7EB]">
             {/* Couple header */}
             <div className="text-center mb-7">
-              <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-[#8B6F47] to-[#6B5335] rounded-2xl mb-4 shadow-lg">
+              <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-[#A0785E] to-[#6E4E46] rounded-2xl mb-4 shadow-lg">
                 <Lock className="h-7 w-7 text-white" />
               </div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#A67C52]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#B07E5E]">
                 Wedding Dashboard
               </p>
-              <h1 className="mt-2 font-serif text-3xl sm:text-4xl leading-tight text-[#6B4423] break-words">
-                {groom} <span className="text-[#A67C52]">&amp;</span> {bride}
+              <h1 className="mt-2 font-serif text-3xl sm:text-4xl leading-tight text-[#7A4A3C] break-words">
+                {groom} <span className="text-[#B07E5E]">&amp;</span> {bride}
               </h1>
               {siteConfig.wedding.date && (
                 <p className="mt-2 inline-flex items-center gap-2 text-xs sm:text-sm text-[#6B7280]">
-                  <span className="h-px w-6 bg-[#D4B5A0]" aria-hidden />
+                  <span className="h-px w-6 bg-[#D9B2A8]" aria-hidden />
                   {siteConfig.wedding.date}
-                  <span className="h-px w-6 bg-[#D4B5A0]" aria-hidden />
+                  <span className="h-px w-6 bg-[#D9B2A8]" aria-hidden />
                 </p>
               )}
               <p className="mt-4 text-sm text-[#6B7280]">
@@ -522,7 +522,7 @@ export default function DashboardPage() {
                 </label>
                 <div className="relative">
                   <KeyRound
-                    className={`pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 ${error ? "text-red-400" : "text-[#A67C52]"}`}
+                    className={`pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 ${error ? "text-red-400" : "text-[#B07E5E]"}`}
                     aria-hidden
                   />
                   <input
@@ -536,7 +536,7 @@ export default function DashboardPage() {
                     className={`w-full h-12 pl-11 pr-12 rounded-xl border bg-[#FCFAF7] text-base text-[#111827] placeholder:text-[#9CA3AF] outline-none transition-all focus:bg-white focus:ring-2 ${
                       error
                         ? "border-red-300 focus:ring-red-200"
-                        : "border-[#E5E7EB] focus:border-transparent focus:ring-[#A67C52]"
+                        : "border-[#E5E7EB] focus:border-transparent focus:ring-[#B07E5E]"
                     }`}
                     placeholder="Enter password"
                     autoComplete="current-password"
@@ -551,7 +551,7 @@ export default function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#6B4423]"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#7A4A3C]"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword}
                   >
@@ -577,7 +577,7 @@ export default function DashboardPage() {
               <Button
                 type="submit"
                 disabled={!password}
-                className="w-full h-12 bg-gradient-to-r from-[#8B6F47] to-[#6B5335] hover:from-[#6B5335] hover:to-[#8B6F47] text-white rounded-xl text-base font-semibold transition-all shadow-md hover:shadow-lg disabled:opacity-50"
+                className="w-full h-12 bg-gradient-to-r from-[#A0785E] to-[#6E4E46] hover:from-[#6E4E46] hover:to-[#A0785E] text-white rounded-xl text-base font-semibold transition-all shadow-md hover:shadow-lg disabled:opacity-50"
               >
                 Open Dashboard
               </Button>
@@ -622,7 +622,7 @@ export default function DashboardPage() {
                 disabled={isLoading}
                 size="sm"
                 variant="outline"
-                className="h-10 w-10 p-0 sm:h-9 sm:w-auto sm:px-3 border-[#E5E7EB] text-[#6B7280] hover:text-[#6B4423] hover:border-[#A67C52]"
+                className="h-10 w-10 p-0 sm:h-9 sm:w-auto sm:px-3 border-[#E5E7EB] text-[#6B7280] hover:text-[#7A4A3C] hover:border-[#B07E5E]"
                 aria-label="Refresh data"
                 title="Refresh data"
               >
@@ -738,7 +738,7 @@ export default function DashboardPage() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed right-4 bottom-24 lg:bottom-8 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-[#6B4423] text-white shadow-lg active:scale-95"
+          className="fixed right-4 bottom-24 lg:bottom-8 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-[#7A4A3C] text-white shadow-lg active:scale-95"
           aria-label="Back to top"
         >
           <ArrowUp className="h-5 w-5" />

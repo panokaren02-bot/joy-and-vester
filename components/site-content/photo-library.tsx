@@ -76,7 +76,7 @@ export function PhotoLibraryButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#EADCCB] bg-[#FFF8F0] px-2.5 text-xs font-semibold text-[#8B6542] hover:bg-[#F8EBDD]"
+        className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#EED5CF] bg-[#FDF3EF] px-2.5 text-xs font-semibold text-[#9C6B5A] hover:bg-[#F8E6E1]"
       >
         <Icon className="h-3.5 w-3.5" /> {label ?? (kind === "audio" ? "Choose music" : "Choose photo")}
       </button>
@@ -167,7 +167,7 @@ function MediaLibrary({
                 onClick={() => setTab(t.key)}
                 className={cn(
                   "h-9 shrink-0 rounded-lg px-3 text-xs font-semibold transition-colors",
-                  tab === t.key ? "bg-[#A67C52] text-white" : "bg-[#F3F4F6] text-[#4B5563] hover:bg-[#E5E7EB]",
+                  tab === t.key ? "bg-[#B07E5E] text-white" : "bg-[#F3F4F6] text-[#4B5563] hover:bg-[#E5E7EB]",
                 )}
               >
                 {t.label}
@@ -226,7 +226,7 @@ function ImageGrid({
               tab === "landscape" || tab === "details" ? "aspect-[4/3]" : deco ? "aspect-square" : "aspect-[3/4]",
               // decorations are often transparent PNGs: show them on a checkerboard
               deco ? "bg-[repeating-conic-gradient(#f3f4f6_0%_25%,#fff_0%_50%)] bg-[length:14px_14px]" : "bg-[#F3F4F6]",
-              selected ? "border-[#A67C52]" : "border-transparent hover:border-[#EADCCB]",
+              selected ? "border-[#B07E5E]" : "border-transparent hover:border-[#EED5CF]",
             )}
           >
             <Image src={encode(src)} alt="" fill sizes="(max-width: 640px) 33vw, 160px" className={deco ? "object-contain p-2" : "object-cover"} />
@@ -237,7 +237,7 @@ function ImageGrid({
               </span>
             )}
             {selected && (
-              <span className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#A67C52] text-white shadow">
+              <span className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#B07E5E] text-white shadow">
                 <Check className="h-3.5 w-3.5" />
               </span>
             )}
@@ -277,22 +277,22 @@ function MusicList({ items, value, onChoose }: { items: string[]; value: string;
         return (
           <li
             key={src}
-            className={cn("flex items-center gap-3 rounded-xl border px-3 py-2.5", selected ? "border-[#A67C52] bg-[#FFF8F0]" : "border-[#EEF0F3] bg-white")}
+            className={cn("flex items-center gap-3 rounded-xl border px-3 py-2.5", selected ? "border-[#B07E5E] bg-[#FDF3EF]" : "border-[#EEF0F3] bg-white")}
           >
             <button
               type="button"
               onClick={() => toggle(src)}
               aria-label={isPlaying ? "Pause" : "Play"}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#A67C52] text-white hover:bg-[#8B6542]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B07E5E] text-white hover:bg-[#9C6B5A]"
             >
               {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
             </button>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold text-[#1F2937]">{fileName(src)}</span>
-              {isPlaying && <span className="block text-[11px] text-[#8B6542]">Playing…</span>}
+              {isPlaying && <span className="block text-[11px] text-[#9C6B5A]">Playing…</span>}
             </span>
             {selected ? (
-              <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#8B6542]">
+              <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#9C6B5A]">
                 <Check className="h-3.5 w-3.5" /> In use
               </span>
             ) : (
@@ -302,7 +302,7 @@ function MusicList({ items, value, onChoose }: { items: string[]; value: string;
                   audioRef.current?.pause()
                   onChoose(src)
                 }}
-                className="h-8 shrink-0 rounded-lg border border-[#EADCCB] bg-white px-3 text-xs font-semibold text-[#8B6542] hover:bg-[#FFF8F0]"
+                className="h-8 shrink-0 rounded-lg border border-[#EED5CF] bg-white px-3 text-xs font-semibold text-[#9C6B5A] hover:bg-[#FDF3EF]"
               >
                 Use
               </button>

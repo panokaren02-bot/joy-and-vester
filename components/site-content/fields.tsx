@@ -92,10 +92,10 @@ export function humanize(key: string): string {
 }
 
 const inputClass =
-  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#B07E5E]"
 const labelClass = "mb-0.5 block text-[11px] font-semibold text-[#4B5563]"
 const iconBtn =
-  "flex h-7 w-7 items-center justify-center rounded-md text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#6B4423] disabled:opacity-30"
+  "flex h-7 w-7 items-center justify-center rounded-md text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#7A4A3C] disabled:opacity-30"
 
 /** Empty copy of a value, used when adding a list item. */
 function blankLike(value: Json): Json {
@@ -198,7 +198,7 @@ export function AssetField({
       onDrop={onDrop}
       className={cn(
         "relative flex gap-3 rounded-lg border border-dashed p-2 transition-colors",
-        dragging ? "border-[#A67C52] bg-[#FFF8F0]" : "border-[#E5E7EB] bg-white",
+        dragging ? "border-[#B07E5E] bg-[#FDF3EF]" : "border-[#E5E7EB] bg-white",
       )}
     >
       {/* preview — click to choose a file */}
@@ -225,7 +225,7 @@ export function AssetField({
         )}
         {busy ? (
           <span className="absolute inset-0 flex items-center justify-center bg-white/75">
-            <Loader2 className="h-5 w-5 animate-spin text-[#A67C52]" />
+            <Loader2 className="h-5 w-5 animate-spin text-[#B07E5E]" />
           </span>
         ) : (
           <span className="absolute inset-x-0 bottom-0 bg-black/55 py-0.5 text-[10px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
@@ -240,7 +240,7 @@ export function AssetField({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#A67C52] px-3 text-xs font-semibold text-white hover:bg-[#8B6542] disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#B07E5E] px-3 text-xs font-semibold text-white hover:bg-[#9C6B5A] disabled:opacity-50"
           >
             {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
             {busy ? "Uploading…" : value ? "Replace" : "Upload"}
@@ -289,7 +289,7 @@ export function AssetField({
             aria-label={isImage ? "Image link" : "Audio link"}
           />
         ) : (
-          <button type="button" onClick={() => setShowLink(true)} className="text-[11px] font-medium text-[#A67C52] hover:underline">
+          <button type="button" onClick={() => setShowLink(true)} className="text-[11px] font-medium text-[#B07E5E] hover:underline">
             Or paste a link
           </button>
         )}
@@ -302,7 +302,7 @@ export function AssetField({
       </div>
 
       {dragging && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-[#FFF8F0]/80 text-xs font-semibold text-[#A67C52]">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-[#FDF3EF]/80 text-xs font-semibold text-[#B07E5E]">
           <Upload className="mr-1.5 h-4 w-4" /> Drop to upload
         </div>
       )}
@@ -366,7 +366,7 @@ function ScalarField({ fieldKey, value, onChange }: { fieldKey: string; value: J
       }
       return (
         <label className="inline-flex items-center gap-2 text-sm text-[#374151]">
-          <input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-[#A67C52]" />
+          <input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-[#B07E5E]" />
           {value ? "Yes" : "No"}
         </label>
       )
@@ -482,7 +482,7 @@ export function EyeToggle({ visible, onToggle, size = "sm" }: { visible: boolean
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-1 rounded-md transition-colors",
         size === "md" ? "h-8 px-2 text-xs font-semibold" : "h-7 w-7",
-        visible ? "text-[#A67C52] hover:bg-[#FFF8F0]" : "bg-[#F3F4F6] text-[#9CA3AF] hover:text-[#6B4423]",
+        visible ? "text-[#B07E5E] hover:bg-[#FDF3EF]" : "bg-[#F3F4F6] text-[#9CA3AF] hover:text-[#7A4A3C]",
       )}
     >
       {visible ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
@@ -561,7 +561,7 @@ function ListField({ fieldKey, path, value, onChange, depth }: { fieldKey: strin
       <button
         type="button"
         onClick={add}
-        className="inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#A67C52] hover:border-[#A67C52] hover:bg-[#FFF8F0]"
+        className="inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#B07E5E] hover:border-[#B07E5E] hover:bg-[#FDF3EF]"
       >
         <Plus className="h-3.5 w-3.5" /> Add {singular.toLowerCase()}
       </button>
@@ -624,15 +624,15 @@ export function ValueField({
 
   if (value && typeof value === "object") {
     return (
-      <details open={depth === 0} className="group rounded-lg border border-[#EADCCB] bg-[#FFFCF8]">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-2.5 py-1.5 text-[13px] font-semibold text-[#6B4423]">
+      <details open={depth === 0} className="group rounded-lg border border-[#EED5CF] bg-[#FFFAF7]">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-2.5 py-1.5 text-[13px] font-semibold text-[#7A4A3C]">
           <span className="flex items-center gap-1.5">
             {label}
             <InfoTip path={path} />
           </span>
-          <ChevronDown className="h-4 w-4 text-[#A67C52] transition-transform group-open:rotate-180" />
+          <ChevronDown className="h-4 w-4 text-[#B07E5E] transition-transform group-open:rotate-180" />
         </summary>
-        <div className="border-t border-[#F3E8DC] p-2.5">
+        <div className="border-t border-[#F5E4DF] p-2.5">
           <ObjectFields path={path} value={value} onChange={onChange as (v: Record<string, Json>) => void} depth={depth + 1} />
         </div>
       </details>

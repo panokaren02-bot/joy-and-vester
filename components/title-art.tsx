@@ -57,6 +57,8 @@ export function TitleArt({
   // the box follows the real artwork's shape, so any uploaded image fits without empty space
   const natural = useNaturalAspect(art.mode === "text" ? "" : art.image)
   if (natural) aspect = natural
+  // a colour chosen for this title in the dashboard wins over the theme colour
+  if (/^#[0-9a-f]{6}$/i.test(art.color?.trim() ?? "")) color = art.color.trim()
   if (art.mode === "text") {
     const f = FONT_STYLE[art.font] ?? FONT_STYLE.script
     return (

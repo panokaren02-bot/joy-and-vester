@@ -84,14 +84,14 @@ export function DashboardMobileNav({
       onClick={onClick}
       className={cn(
         "relative flex min-h-[58px] flex-1 flex-col items-center justify-center gap-1 px-0.5 pt-1.5 pb-1 text-[10.5px] font-medium transition-colors",
-        isActive ? "text-[#6B4423]" : "text-[#9CA3AF] active:text-[#6B4423]",
+        isActive ? "text-[#7A4A3C]" : "text-[#9CA3AF] active:text-[#7A4A3C]",
       )}
     >
-      {isActive && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#A67C52]" />}
+      {isActive && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#B07E5E]" />}
       <span className="relative">
-        <Icon className={cn("h-5 w-5", isActive && "text-[#A67C52]")} />
+        <Icon className={cn("h-5 w-5", isActive && "text-[#B07E5E]")} />
         {badge > 0 && (
-          <span className="absolute -top-1.5 -right-2.5 min-w-[16px] rounded-full bg-[#A67C52] px-1 text-center text-[9px] leading-4 font-bold text-white">
+          <span className="absolute -top-1.5 -right-2.5 min-w-[16px] rounded-full bg-[#B07E5E] px-1 text-center text-[9px] leading-4 font-bold text-white">
             {badge > 99 ? "99+" : badge}
           </span>
         )}
@@ -137,15 +137,15 @@ export function DashboardMobileNav({
                     onClick={() => choose(item.id)}
                     className={cn(
                       "flex min-h-[52px] items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors",
-                      isActive ? "border-[#A67C52] bg-[#FFF8F0] text-[#6B4423]" : "border-[#E5E7EB] bg-white text-[#374151] active:bg-[#FFF8F0]",
+                      isActive ? "border-[#B07E5E] bg-[#FDF3EF] text-[#7A4A3C]" : "border-[#E5E7EB] bg-white text-[#374151] active:bg-[#FDF3EF]",
                     )}
                   >
-                    <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", isActive ? "bg-[#A67C52] text-white" : "bg-[#F3F4F6] text-[#6B7280]")}>
+                    <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", isActive ? "bg-[#B07E5E] text-white" : "bg-[#F3F4F6] text-[#6B7280]")}>
                       <Icon className="h-4 w-4" />
                     </span>
                     <span className="min-w-0 flex-1 text-[13px] font-semibold leading-tight">{item.label}</span>
                     {item.badge !== null && item.badge > 0 && (
-                      <span className="shrink-0 rounded-full bg-[#A67C52] px-1.5 text-[10px] font-bold leading-4 text-white">{item.badge > 99 ? "99+" : item.badge}</span>
+                      <span className="shrink-0 rounded-full bg-[#B07E5E] px-1.5 text-[10px] font-bold leading-4 text-white">{item.badge > 99 ? "99+" : item.badge}</span>
                     )}
                   </button>
                 )
@@ -172,10 +172,10 @@ export function DashboardSidebar({
       {/* Logo/Header */}
       <div className="p-6 border-b border-[#E5E7EB]">
         <div className="flex items-center gap-2 mb-2">
-          <div className="w-8 h-8 bg-[#A67C52] rounded-lg flex items-center justify-center">
+          <div className="w-8 h-8 bg-[#B07E5E] rounded-lg flex items-center justify-center">
             <span className="text-white font-serif text-lg">♥</span>
           </div>
-          <span className="font-serif text-lg font-bold text-[#6B4423]">Wedding Invitation</span>
+          <span className="font-serif text-lg font-bold text-[#7A4A3C]">Wedding Invitation</span>
         </div>
         <p className="text-xs text-[#6B7280] uppercase tracking-wide">Dashboard Panel</p>
       </div>
@@ -193,11 +193,11 @@ export function DashboardSidebar({
               className={cn(
                 "w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 group relative",
                 isActive
-                  ? "bg-[#FFF8F0] text-[#6B4423] shadow-sm"
-                  : "text-[#6B7280] hover:bg-[#F9FAFB] hover:text-[#6B4423]"
+                  ? "bg-[#FDF3EF] text-[#7A4A3C] shadow-sm"
+                  : "text-[#6B7280] hover:bg-[#F9FAFB] hover:text-[#7A4A3C]"
               )}
             >
-              <Icon className={cn("h-5 w-5 transition-colors", isActive ? "text-[#A67C52]" : "text-[#9CA3AF] group-hover:text-[#A67C52]")} />
+              <Icon className={cn("h-5 w-5 transition-colors", isActive ? "text-[#B07E5E]" : "text-[#9CA3AF] group-hover:text-[#B07E5E]")} />
               <span className="flex-1 text-left">{item.label}</span>
               {item.badge !== null && item.badge > 0 && (
                 <span className={cn(
@@ -219,7 +219,7 @@ export function DashboardSidebar({
           href={siteConfig.spreadsheetUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-[#6B7280] hover:text-[#6B4423] hover:bg-[#F9FAFB] border border-[#E5E7EB] transition-all duration-200 justify-start"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-[#6B7280] hover:text-[#7A4A3C] hover:bg-[#F9FAFB] border border-[#E5E7EB] transition-all duration-200 justify-start"
         >
           <RefreshCw className="h-4 w-4" />
           <span>Open Spreadsheet</span>

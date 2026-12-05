@@ -48,7 +48,7 @@ function MessageCard({ msg }: { msg: Message }) {
       </div>
 
       <p
-        className={`mt-1.5 whitespace-pre-wrap break-words pl-[2.375rem] text-xs leading-relaxed text-[#6B4423] sm:pl-[2.625rem] sm:text-sm ${
+        className={`mt-1.5 whitespace-pre-wrap break-words pl-[2.375rem] text-xs leading-relaxed text-[#7A4A3C] sm:pl-[2.625rem] sm:text-sm ${
           !expanded && isLong ? "line-clamp-3" : ""
         }`}
       >
@@ -58,7 +58,7 @@ function MessageCard({ msg }: { msg: Message }) {
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mt-1 pl-[2.375rem] text-[11px] font-semibold text-[#A67C52] sm:pl-[2.625rem]"
+          className="mt-1 pl-[2.375rem] text-[11px] font-semibold text-[#B07E5E] sm:pl-[2.625rem]"
         >
           {expanded ? "Show less" : "Show more"}
         </button>
@@ -114,17 +114,17 @@ export function GuestMessages({ messages, onRefresh, isLoading = false }: GuestM
       {messages.length > 0 && (
         <div className="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-[11px] text-[#6B7280] sm:text-sm">
           <span>
-            <strong className="text-sm text-[#8B6F47] sm:text-base">{messages.length}</strong>{" "}
+            <strong className="text-sm text-[#A0785E] sm:text-base">{messages.length}</strong>{" "}
             {messages.length === 1 ? "message" : "messages"}
           </span>
           <span className="h-4 w-px bg-[#E5E7EB]" aria-hidden />
           <span>
-            <strong className="text-sm text-[#8B6F47] sm:text-base">{uniqueSenders}</strong>{" "}
+            <strong className="text-sm text-[#A0785E] sm:text-base">{uniqueSenders}</strong>{" "}
             {uniqueSenders === 1 ? "guest" : "guests"}
           </span>
           <span className="h-4 w-px bg-[#E5E7EB]" aria-hidden />
           <span>
-            <strong className="text-sm text-[#8B6F47] sm:text-base">
+            <strong className="text-sm text-[#A0785E] sm:text-base">
               {messages.filter((m) => (m.message || "").length > LONG_MESSAGE).length}
             </strong>{" "}
             long
@@ -146,7 +146,7 @@ export function GuestMessages({ messages, onRefresh, isLoading = false }: GuestM
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search by name or message..."
-          className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-9 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#A67C52]"
+          className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-9 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#B07E5E]"
         />
         {searchQuery && (
           <button

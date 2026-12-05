@@ -280,7 +280,7 @@ export function GuestRequests({ requests, onRefresh, onApproveRequest, isLoading
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search name, email or phone..."
-          className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-4 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#A67C52]"
+          className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-4 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#B07E5E]"
         />
       </div>
 
@@ -332,7 +332,7 @@ export function GuestRequests({ requests, onRefresh, onApproveRequest, isLoading
                 <div className="ml-auto flex gap-1.5">
                   <button
                     onClick={() => openEdit(request)}
-                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] text-[#6B7280] hover:text-[#6B4423] active:bg-[#F9FAFB]"
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5E7EB] text-[#6B7280] hover:text-[#7A4A3C] active:bg-[#F9FAFB]"
                     aria-label={`Edit ${request.Name}`}
                     title="Edit"
                   >
@@ -525,7 +525,7 @@ export function GuestRequests({ requests, onRefresh, onApproveRequest, isLoading
 
             <div>
               <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
-                <MessageSquare className="h-3.5 w-3.5 text-[#A67C52]" /> Let {firstName} know
+                <MessageSquare className="h-3.5 w-3.5 text-[#B07E5E]" /> Let {firstName} know
               </p>
               <textarea
                 readOnly
@@ -539,7 +539,7 @@ export function GuestRequests({ requests, onRefresh, onApproveRequest, isLoading
                   type="button"
                   onClick={copyNotify}
                   className={`flex h-9 items-center justify-center gap-1.5 rounded-lg border text-xs font-semibold ${
-                    copied ? "border-green-200 bg-green-50 text-green-700" : "border-[#E5E7EB] bg-white text-[#6B4423]"
+                    copied ? "border-green-200 bg-green-50 text-green-700" : "border-[#E5E7EB] bg-white text-[#7A4A3C]"
                   }`}
                 >
                   {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -549,7 +549,7 @@ export function GuestRequests({ requests, onRefresh, onApproveRequest, isLoading
                   href={approving.Phone ? `sms:${approving.Phone}?&body=${encodeURIComponent(notifyMessage)}` : undefined}
                   aria-disabled={!approving.Phone}
                   className={`flex h-9 items-center justify-center gap-1.5 rounded-lg border text-xs font-semibold ${
-                    approving.Phone ? "border-[#E5E7EB] bg-white text-[#6B4423]" : "pointer-events-none border-[#F3F4F6] text-gray-300"
+                    approving.Phone ? "border-[#E5E7EB] bg-white text-[#7A4A3C]" : "pointer-events-none border-[#F3F4F6] text-gray-300"
                   }`}
                 >
                   <Phone className="h-3.5 w-3.5" /> Text
@@ -562,7 +562,7 @@ export function GuestRequests({ requests, onRefresh, onApproveRequest, isLoading
                   }
                   aria-disabled={!hasEmail(approving)}
                   className={`flex h-9 items-center justify-center gap-1.5 rounded-lg border text-xs font-semibold ${
-                    hasEmail(approving) ? "border-[#E5E7EB] bg-white text-[#6B4423]" : "pointer-events-none border-[#F3F4F6] text-gray-300"
+                    hasEmail(approving) ? "border-[#E5E7EB] bg-white text-[#7A4A3C]" : "pointer-events-none border-[#F3F4F6] text-gray-300"
                   }`}
                 >
                   <Mail className="h-3.5 w-3.5" /> Email
@@ -627,7 +627,7 @@ export function GuestRequests({ requests, onRefresh, onApproveRequest, isLoading
                     aria-checked={active}
                     onClick={() => setFormData({ ...formData, RSVP: o.v })}
                     className={`h-9 rounded-lg border text-xs font-semibold ${
-                      active ? "border-[#A67C52] bg-[#FFF8F0] text-[#6B4423]" : "border-[#E5E7EB] bg-white text-gray-500"
+                      active ? "border-[#B07E5E] bg-[#FDF3EF] text-[#7A4A3C]" : "border-[#E5E7EB] bg-white text-gray-500"
                     }`}
                   >
                     {o.l}
@@ -644,16 +644,16 @@ export function GuestRequests({ requests, onRefresh, onApproveRequest, isLoading
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, Guest: String(Math.max(1, (parseInt(formData.Guest) || 1) - 1)) })}
-                  className="flex h-full w-9 shrink-0 items-center justify-center text-lg font-semibold text-[#8B6F47]"
+                  className="flex h-full w-9 shrink-0 items-center justify-center text-lg font-semibold text-[#A0785E]"
                   aria-label="Fewer guests"
                 >
                   −
                 </button>
-                <span className="flex-1 text-center text-sm font-bold text-[#6B4423]">{parseInt(formData.Guest) || 1}</span>
+                <span className="flex-1 text-center text-sm font-bold text-[#7A4A3C]">{parseInt(formData.Guest) || 1}</span>
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, Guest: String(Math.min(20, (parseInt(formData.Guest) || 1) + 1)) })}
-                  className="flex h-full w-9 shrink-0 items-center justify-center text-lg font-semibold text-[#8B6F47]"
+                  className="flex h-full w-9 shrink-0 items-center justify-center text-lg font-semibold text-[#A0785E]"
                   aria-label="More guests"
                 >
                   +

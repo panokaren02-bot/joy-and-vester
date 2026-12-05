@@ -27,9 +27,9 @@ export function ProposalPageEditor({ value, onChange }: { value: Json; onChange:
 
   return (
     <div className="space-y-2">
-      <p className="rounded-lg border border-[#EADCCB] bg-[#FFFCF8] px-3 py-2 text-[11px] text-[#6B7280]">
-        Panels follow what a guest sees, in order. Use <code className="rounded bg-[#FFF3E6] px-1 text-[#8B6542]">{"{role}"}</code> for the role
-        (e.g. Bridesmaid) and <code className="rounded bg-[#FFF3E6] px-1 text-[#8B6542]">{"{coupleNames}"}</code> for your names. Roles and their
+      <p className="rounded-lg border border-[#EED5CF] bg-[#FFFAF7] px-3 py-2 text-[11px] text-[#6B7280]">
+        Panels follow what a guest sees, in order. Use <code className="rounded bg-[#FCEDE8] px-1 text-[#9C6B5A]">{"{role}"}</code> for the role
+        (e.g. Bridesmaid) and <code className="rounded bg-[#FCEDE8] px-1 text-[#9C6B5A]">{"{coupleNames}"}</code> for your names. Roles and their
         descriptions are edited in the <strong>Proposals</strong> tab.
       </p>
       {PANELS.map(({ part, icon, title, hint, hasShow }, i) => {

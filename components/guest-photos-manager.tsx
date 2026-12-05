@@ -72,7 +72,7 @@ export function GuestPhotosManager() {
           type="button"
           onClick={load}
           disabled={isLoading}
-          className="flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#6B7280] hover:text-[#6B4423] disabled:opacity-40"
+          className="flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#6B7280] hover:text-[#7A4A3C] disabled:opacity-40"
         >
           <RefreshCw className={cn("h-4 w-4", isLoading && "animate-spin")} /> Refresh
         </button>
@@ -90,7 +90,7 @@ export function GuestPhotosManager() {
             onClick={() => setFilter(id)}
             className={cn(
               "rounded-full px-3 py-1.5 text-xs font-medium sm:text-sm",
-              filter === id ? "bg-[#A67C52] text-white" : "border border-[#E5E7EB] bg-white text-[#6B7280]",
+              filter === id ? "bg-[#B07E5E] text-white" : "border border-[#E5E7EB] bg-white text-[#6B7280]",
             )}
           >
             {label}
@@ -114,7 +114,7 @@ export function GuestPhotosManager() {
             const hidden = photo.status === "hidden"
             const busy = busyId === photo.id
             return (
-              <li key={photo.id} className={cn("overflow-hidden rounded-xl border bg-white shadow-sm", hidden ? "border-[#E5E7EB]" : "border-[#EADCCB]")}>
+              <li key={photo.id} className={cn("overflow-hidden rounded-xl border bg-white shadow-sm", hidden ? "border-[#E5E7EB]" : "border-[#EED5CF]")}>
                 <a href={`/api/guest-photos/${encodeURIComponent(photo.id)}`} target="_blank" rel="noopener noreferrer" className="relative block aspect-square bg-[#F3F4F6]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -135,7 +135,7 @@ export function GuestPhotosManager() {
                       type="button"
                       disabled={busy}
                       onClick={() => setStatus(photo, hidden ? "shown" : "hidden")}
-                      className="flex flex-1 items-center justify-center gap-1 rounded-md border border-[#E5E7EB] px-2 py-1.5 text-xs font-medium text-[#6B4423] hover:bg-[#FFF8F0] disabled:opacity-40"
+                      className="flex flex-1 items-center justify-center gap-1 rounded-md border border-[#E5E7EB] px-2 py-1.5 text-xs font-medium text-[#7A4A3C] hover:bg-[#FDF3EF] disabled:opacity-40"
                     >
                       {hidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
                       {hidden ? "Show" : "Hide"}

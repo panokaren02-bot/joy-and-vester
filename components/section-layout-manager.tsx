@@ -102,7 +102,7 @@ export function SectionLayoutManager() {
             type="button"
             onClick={() => setLayout(DEFAULT_SECTION_LAYOUT)}
             disabled={isLoading || isSaving || sameLayout(layout, DEFAULT_SECTION_LAYOUT)}
-            className="flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#6B7280] hover:text-[#6B4423] disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#6B7280] hover:text-[#7A4A3C] disabled:opacity-40"
           >
             <RotateCcw className="h-4 w-4" />
             Reset to default
@@ -111,7 +111,7 @@ export function SectionLayoutManager() {
             type="button"
             onClick={save}
             disabled={isLoading || isSaving || !dirty || !configured}
-            className="flex items-center gap-1.5 rounded-lg bg-[#A67C52] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8B6542] disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-lg bg-[#B07E5E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#9C6B5A] disabled:opacity-40"
           >
             <Save className="h-4 w-4" />
             {isSaving ? "Saving…" : "Save changes"}
@@ -151,14 +151,14 @@ export function SectionLayoutManager() {
                 key={item.id}
                 className={cn(
                   "flex items-center gap-2 rounded-lg border px-3 py-2 transition-colors",
-                  item.hidden ? "border-[#E5E7EB] bg-[#F9FAFB]" : "border-[#EADCCB] bg-[#FFF8F0]",
+                  item.hidden ? "border-[#E5E7EB] bg-[#F9FAFB]" : "border-[#EED5CF] bg-[#FDF3EF]",
                 )}
               >
                 <span className="w-6 text-center text-xs font-semibold text-[#9CA3AF]">{index + 1}</span>
                 <span
                   className={cn(
                     "flex-1 text-sm font-medium",
-                    item.hidden ? "text-[#9CA3AF] line-through" : "text-[#6B4423]",
+                    item.hidden ? "text-[#9CA3AF] line-through" : "text-[#7A4A3C]",
                   )}
                 >
                   {getSectionLabel(item.id)}
@@ -168,7 +168,7 @@ export function SectionLayoutManager() {
                   onClick={() => toggle(index)}
                   className={cn(
                     "flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium",
-                    item.hidden ? "text-[#9CA3AF] hover:bg-white" : "text-[#A67C52] hover:bg-white",
+                    item.hidden ? "text-[#9CA3AF] hover:bg-white" : "text-[#B07E5E] hover:bg-white",
                   )}
                   aria-label={item.hidden ? `Show ${getSectionLabel(item.id)}` : `Hide ${getSectionLabel(item.id)}`}
                 >
@@ -179,7 +179,7 @@ export function SectionLayoutManager() {
                   type="button"
                   onClick={() => move(index, -1)}
                   disabled={index === 0}
-                  className="rounded-md p-1.5 text-[#6B7280] hover:bg-white hover:text-[#6B4423] disabled:opacity-30"
+                  className="rounded-md p-1.5 text-[#6B7280] hover:bg-white hover:text-[#7A4A3C] disabled:opacity-30"
                   aria-label={`Move ${getSectionLabel(item.id)} up`}
                 >
                   <ArrowUp className="h-4 w-4" />
@@ -188,7 +188,7 @@ export function SectionLayoutManager() {
                   type="button"
                   onClick={() => move(index, 1)}
                   disabled={index === layout.length - 1}
-                  className="rounded-md p-1.5 text-[#6B7280] hover:bg-white hover:text-[#6B4423] disabled:opacity-30"
+                  className="rounded-md p-1.5 text-[#6B7280] hover:bg-white hover:text-[#7A4A3C] disabled:opacity-30"
                   aria-label={`Move ${getSectionLabel(item.id)} down`}
                 >
                   <ArrowDown className="h-4 w-4" />

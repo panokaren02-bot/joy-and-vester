@@ -153,7 +153,7 @@ export function Navbar({ sections }: { sections?: SectionLayoutItem[] | null }) 
         className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           overHero
             ? "border-b border-transparent bg-transparent"
-            : "border-b border-white/10 bg-motif-deep shadow-[0_6px_24px_rgba(0,0,0,0.22)]"
+            : "border-b border-white/10 bg-[var(--color-nav,var(--color-motif-deep))] shadow-[0_6px_24px_rgba(0,0,0,0.22)]"
         }`}
       >
         {/* soft shade so the white bar stays readable on bright photos */}
@@ -181,7 +181,7 @@ export function Navbar({ sections }: { sections?: SectionLayoutItem[] | null }) 
                 <Link
                   href={rsvp.href}
                   onClick={onLinkClick(rsvp.href)}
-                  className={`${cormorant.className} inline-flex h-9 items-center rounded-full border border-white/85 px-5 text-[0.95rem] font-semibold italic tracking-[0.12em] text-white shadow-[0_1px_6px_rgba(0,0,0,0.15)] transition-colors hover:bg-white hover:text-motif-deep md:h-10 md:px-6 md:text-base`}
+                  className={`${cormorant.className} inline-flex h-9 items-center rounded-full border border-white/85 px-5 text-[0.95rem] font-semibold italic tracking-[0.12em] text-white shadow-[0_1px_6px_rgba(0,0,0,0.15)] transition-colors hover:bg-white hover:text-[var(--color-nav,var(--color-motif-deep))] md:h-10 md:px-6 md:text-base`}
                   style={{ textShadow: "0 1px 4px rgba(0,0,0,0.3)" }}
                 >
                   RSVP

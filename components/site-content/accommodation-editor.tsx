@@ -70,7 +70,7 @@ function SectionVisibility() {
         disabled={busy || layout === null}
         className={cn(
           "inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-semibold disabled:opacity-50",
-          visible ? "border border-[#E5E7EB] bg-white text-[#6B7280] hover:bg-gray-50" : "bg-[#A67C52] text-white hover:bg-[#8B6542]",
+          visible ? "border border-[#E5E7EB] bg-white text-[#6B7280] hover:bg-gray-50" : "bg-[#B07E5E] text-white hover:bg-[#9C6B5A]",
         )}
       >
         {busy && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -82,7 +82,7 @@ function SectionVisibility() {
 
 function Switch({ label, hint, on, onChange }: { label: string; hint: string; on: boolean; onChange: (v: boolean) => void }) {
   return (
-    <div className="flex items-center gap-3 rounded-md bg-white px-2.5 py-2 ring-1 ring-[#F3E8DC]">
+    <div className="flex items-center gap-3 rounded-md bg-white px-2.5 py-2 ring-1 ring-[#F5E4DF]">
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-semibold text-[#374151]">{label}</span>
         <span className="block text-[11px] text-[#9CA3AF]">{hint}</span>
@@ -107,7 +107,7 @@ function BlockCard({ block, index, count, open, onOpen, onChange, onMove, onRemo
     <div className={cn("rounded-lg border bg-white", block.hidden ? "border-dashed border-[#D1D5DB]" : "border-[#E5E7EB]", open && "shadow-sm")}>
       <div className={cn("flex items-center gap-1.5 px-2 py-1.5", block.hidden && "opacity-60")}>
         <button type="button" onClick={onOpen} className="flex min-w-0 flex-1 items-center gap-2 text-left">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF3E6] text-[11px] font-bold text-[#8B6542]">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FCEDE8] text-[11px] font-bold text-[#9C6B5A]">
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="min-w-0 flex-1">
@@ -190,7 +190,7 @@ export function AccommodationEditor({ value, onChange }: { value: Json; onChange
             setBlocks([...c.blocks, { ...BLANK_BLOCK, highlight: { ...BLANK_HIGHLIGHT }, places: [] }])
             setOpen(c.blocks.length)
           }}
-          className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#A67C52] hover:border-[#A67C52] hover:bg-[#FFF8F0]"
+          className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#B07E5E] hover:border-[#B07E5E] hover:bg-[#FDF3EF]"
         >
           <Plus className="h-3.5 w-3.5" /> Add chapter
         </button>

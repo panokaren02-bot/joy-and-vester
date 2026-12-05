@@ -170,7 +170,7 @@ export function SiteContentEditor() {
         <a
           href="/"
           target="_blank"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#6B4423] hover:bg-[#FFF8F0]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#7A4A3C] hover:bg-[#FDF3EF]"
         >
           <ExternalLink className="h-4 w-4" /> View site
         </a>
@@ -208,7 +208,7 @@ export function SiteContentEditor() {
                 onClick={() => choose(key)}
                 className={cn(
                   "flex shrink-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors lg:w-full",
-                  active === key ? "bg-[#A67C52] text-white shadow-sm" : "border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#FFF8F0] lg:border-transparent lg:bg-transparent",
+                  active === key ? "bg-[#B07E5E] text-white shadow-sm" : "border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#FDF3EF] lg:border-transparent lg:bg-transparent",
                 )}
               >
                 <span className="min-w-0 flex-1">
@@ -220,7 +220,7 @@ export function SiteContentEditor() {
                   )}
                 </span>
                 {isEdited(key) && (
-                  <span className={cn("h-2 w-2 shrink-0 rounded-full", active === key ? "bg-white" : "bg-[#A67C52]")} title="Edited" />
+                  <span className={cn("h-2 w-2 shrink-0 rounded-full", active === key ? "bg-white" : "bg-[#B07E5E]")} title="Edited" />
                 )}
               </button>
             ))}
@@ -240,7 +240,7 @@ export function SiteContentEditor() {
                   type="button"
                   onClick={reset}
                   disabled={isSaving}
-                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-[#6B7280] hover:bg-gray-50 hover:text-[#6B4423] disabled:opacity-40"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-[#6B7280] hover:bg-gray-50 hover:text-[#7A4A3C] disabled:opacity-40"
                 >
                   <RotateCcw className="h-3.5 w-3.5" /> Reset to original
                 </button>
@@ -335,7 +335,7 @@ export function SiteContentEditor() {
                   type="button"
                   onClick={save}
                   disabled={isSaving || !configured}
-                  className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#A67C52] px-4 text-sm font-semibold text-white hover:bg-[#8B6542] disabled:opacity-50"
+                  className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#B07E5E] px-4 text-sm font-semibold text-white hover:bg-[#9C6B5A] disabled:opacity-50"
                 >
                   {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save
                 </button>
@@ -377,15 +377,15 @@ function CoupleFields({
   return (
     <div className="space-y-4">
       <ObjectFields path="couple" value={rest} onChange={(v) => onChange({ ...v, meta: linkMeta as unknown as Json })} depth={1} />
-      <details open className="group rounded-xl border border-[#EADCCB] bg-[#FFFCF8]">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-[#6B4423]">
+      <details open className="group rounded-xl border border-[#EED5CF] bg-[#FFFAF7]">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-[#7A4A3C]">
           <span className="flex items-center gap-1.5">
             Link Preview &amp; Meta Tags
             <InfoTip path="couple.meta" />
             <span className="ml-1 hidden font-normal text-[#9CA3AF] sm:inline">shown when the link is shared</span>
           </span>
         </summary>
-        <div className="border-t border-[#F3E8DC] p-3">
+        <div className="border-t border-[#F5E4DF] p-3">
           <LinkPreviewEditor
             value={linkMeta}
             onChange={(m) => onChange({ ...rest, meta: m as unknown as Json })}

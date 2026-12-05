@@ -57,14 +57,14 @@ function ThemeColorPicker({ label, value, onChange }: { label: string; value: st
             title={`${c.label} (theme)`}
             aria-label={c.label}
             onClick={() => onChange(`theme:${c.id}`)}
-            className={cn("h-7 w-7 rounded-full ring-1 ring-black/10 transition-transform hover:scale-110", value === `theme:${c.id}` && "ring-2 ring-[#A67C52] ring-offset-2")}
+            className={cn("h-7 w-7 rounded-full ring-1 ring-black/10 transition-transform hover:scale-110", value === `theme:${c.id}` && "ring-2 ring-[#B07E5E] ring-offset-2")}
             style={{ background: c.css }}
           />
         ))}
         <button
           type="button"
           onClick={() => onChange(custom ? value : "#F5EFE6")}
-          className={cn("h-7 rounded-full border px-2.5 text-[11px] font-semibold", custom ? "border-[#A67C52] bg-[#FFF8F0] text-[#6B4423]" : "border-[#E5E7EB] text-[#6B7280]")}
+          className={cn("h-7 rounded-full border px-2.5 text-[11px] font-semibold", custom ? "border-[#B07E5E] bg-[#FDF3EF] text-[#7A4A3C]" : "border-[#E5E7EB] text-[#6B7280]")}
         >
           Custom
         </button>
@@ -85,11 +85,11 @@ function Preview({ bg, monogram, className = "" }: { bg: SectionBg; monogram: st
     <span
       className={cn("relative block overflow-hidden rounded-md ring-1 ring-black/10", className)}
       style={{
-        background: "repeating-linear-gradient(45deg, #f4ede2 0 6px, #ece3d4 6px 12px)",
+        background: "repeating-linear-gradient(45deg, #F5EAE5 0 6px, #ece3d4 6px 12px)",
       }}
     >
       {style && <span className="absolute inset-0" style={{ ...style, WebkitBackdropFilter: style.backdropFilter }} />}
-      {!style && <span className="absolute inset-0 flex items-center justify-center text-[9px] font-semibold uppercase tracking-wide text-[#8B6542]">as built</span>}
+      {!style && <span className="absolute inset-0 flex items-center justify-center text-[9px] font-semibold uppercase tracking-wide text-[#9C6B5A]">as built</span>}
     </span>
   )
 }
@@ -104,7 +104,7 @@ function SectionRow({ label, bg, open, onOpen, onChange, monogram }: {
 }) {
   const set = (p: Partial<SectionBg>) => onChange({ ...bg, ...p })
   return (
-    <div className={cn("rounded-lg border bg-white", open ? "border-[#EADCCB] shadow-sm" : "border-[#E5E7EB]")}>
+    <div className={cn("rounded-lg border bg-white", open ? "border-[#EED5CF] shadow-sm" : "border-[#E5E7EB]")}>
       <button type="button" onClick={onOpen} className="flex w-full items-center gap-2.5 px-2.5 py-2 text-left">
         <Preview bg={bg} monogram={monogram} className="h-8 w-12 shrink-0" />
         <span className="min-w-0 flex-1">
@@ -140,7 +140,7 @@ function SectionRow({ label, bg, open, onOpen, onChange, monogram }: {
                     key={p}
                     type="button"
                     onClick={() => set({ pattern: p })}
-                    className={cn("overflow-hidden rounded-md border text-left", bg.pattern === p ? "border-[#A67C52] ring-1 ring-[#A67C52]" : "border-[#E5E7EB]")}
+                    className={cn("overflow-hidden rounded-md border text-left", bg.pattern === p ? "border-[#B07E5E] ring-1 ring-[#B07E5E]" : "border-[#E5E7EB]")}
                   >
                     <Preview bg={{ ...bg, pattern: p }} monogram={monogram} className="h-9 w-full rounded-none ring-0" />
                     <span className="block truncate px-1.5 py-1 text-[10.5px] font-semibold text-[#4B5563]">{PATTERN_LABELS[p] ?? p}</span>
@@ -168,7 +168,7 @@ function SectionRow({ label, bg, open, onOpen, onChange, monogram }: {
             <button
               type="button"
               onClick={() => onChange({ ...DEFAULT_SECTION_BG })}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6B7280] hover:text-[#6B4423]"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6B7280] hover:text-[#7A4A3C]"
             >
               <RotateCcw className="h-3 w-3" /> Back to as designed
             </button>
@@ -195,7 +195,7 @@ export function SectionBackgroundsEditor({ value, onChange, monogram }: { value:
 
   return (
     <div className="space-y-2">
-      <p className="rounded-lg border border-[#EADCCB] bg-[#FFFCF8] px-3 py-2 text-[11px] leading-relaxed text-[#6B7280]">
+      <p className="rounded-lg border border-[#EED5CF] bg-[#FFFAF7] px-3 py-2 text-[11px] leading-relaxed text-[#6B7280]">
         Pick a background for each section. <strong>As designed</strong> keeps it exactly as built. Theme colours (round swatches) follow
         <strong> Theme &amp; Colours</strong>, so the whole page stays on your motif. Tip: dark colours suit sections with light text.
       </p>
@@ -203,21 +203,21 @@ export function SectionBackgroundsEditor({ value, onChange, monogram }: { value:
         <button
           type="button"
           onClick={() => applyAll({ ...DEFAULT_SECTION_BG, kind: "texture", color: "theme:bg" })}
-          className="rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4B5563] hover:bg-[#FFF8F0]"
+          className="rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4B5563] hover:bg-[#FDF3EF]"
         >
           All: ivory paper
         </button>
         <button
           type="button"
           onClick={() => applyAll({ ...DEFAULT_SECTION_BG, kind: "none" })}
-          className="rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4B5563] hover:bg-[#FFF8F0]"
+          className="rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4B5563] hover:bg-[#FDF3EF]"
         >
           All: none
         </button>
         <button
           type="button"
           onClick={() => applyAll(null)}
-          className="rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4B5563] hover:bg-[#FFF8F0]"
+          className="rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4B5563] hover:bg-[#FDF3EF]"
         >
           All: as designed
         </button>

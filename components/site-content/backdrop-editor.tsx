@@ -48,7 +48,7 @@ export function BackdropEditor({
   return (
     <div className="space-y-2.5">
       {/* Live preview */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#EADCCB]" style={{ background: themeBackground }}>
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#EED5CF]" style={{ background: themeBackground }}>
         <SceneBackdrop bg={value} />
         {previewContent && <div className="absolute inset-0 z-10 flex items-center justify-center">{previewContent}</div>}
         <span className="absolute left-2 top-2 z-10 rounded bg-black/45 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">Preview</span>
@@ -63,10 +63,10 @@ export function BackdropEditor({
             onClick={() => set({ type: id })}
             className={cn(
               "flex flex-col items-center gap-1 rounded-lg border p-2 text-center transition-colors",
-              value.type === id ? "border-[#A67C52] bg-[#FFF8F0] ring-1 ring-[#A67C52]" : "border-[#E5E7EB] bg-white hover:bg-[#FFFCF8]",
+              value.type === id ? "border-[#B07E5E] bg-[#FDF3EF] ring-1 ring-[#B07E5E]" : "border-[#E5E7EB] bg-white hover:bg-[#FFFAF7]",
             )}
           >
-            <Icon className={cn("h-4 w-4", value.type === id ? "text-[#A67C52]" : "text-[#9CA3AF]")} />
+            <Icon className={cn("h-4 w-4", value.type === id ? "text-[#B07E5E]" : "text-[#9CA3AF]")} />
             <span className="text-[12px] font-semibold leading-tight text-[#374151]">{label}</span>
             <span className="hidden text-[10px] leading-tight text-[#9CA3AF] sm:block">{hint}</span>
           </button>
@@ -85,7 +85,7 @@ export function BackdropEditor({
                     key={t}
                     type="button"
                     onClick={() => plain({ template: t })}
-                    className={cn("overflow-hidden rounded-md border text-left", value.plain.template === t ? "border-[#A67C52] ring-1 ring-[#A67C52]" : "border-[#E5E7EB]")}
+                    className={cn("overflow-hidden rounded-md border text-left", value.plain.template === t ? "border-[#B07E5E] ring-1 ring-[#B07E5E]" : "border-[#E5E7EB]")}
                   >
                     <span
                       className="block h-8"

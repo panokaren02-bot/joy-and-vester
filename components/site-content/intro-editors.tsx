@@ -65,6 +65,13 @@ export function LoadingScreenEditor({ value, onChange }: { value: Json; onChange
         </div>
       </Panel>
 
+      <Panel icon={Palette} title="Text colours" info="loadingScreen" hint="Empty = theme colour">
+        <div className="grid gap-2 sm:grid-cols-2">
+          <ColorField label="Venue, messages & progress" value={c.colors.text} onChange={(text) => save({ colors: { ...c.colors, text } })} allowEmpty />
+          <ColorField label="Monogram" value={c.colors.monogram} onChange={(monogram) => save({ colors: { ...c.colors, monogram } })} allowEmpty />
+        </div>
+      </Panel>
+
       <Panel icon={MessageSquareText} title="Messages" info="loadingScreen" hint="Lines that roll while loading">
         <div className="space-y-2">
           <Toggle label="Show rolling messages" on={c.showMessages} onChange={(showMessages) => save({ showMessages })} />
@@ -218,7 +225,7 @@ export function EnvelopeEditor({ value, onChange, monogram }: { value: Json; onC
                 title="Match the envelope (light tint)"
                 className={cn(
                   "flex h-8 items-center gap-1.5 rounded-full border px-2 text-[11px] font-semibold text-[#4B5563]",
-                  !c.liner.base ? "border-[#A67C52] ring-1 ring-[#A67C52]" : "border-[#E5E7EB] hover:border-[#D6BFA4]",
+                  !c.liner.base ? "border-[#B07E5E] ring-1 ring-[#B07E5E]" : "border-[#E5E7EB] hover:border-[#DDB9AF]",
                 )}
               >
                 <span className="h-5 w-5 rounded-full ring-1 ring-black/10" style={{ background: linerBackground({ ...c.liner, pattern: "none", base: "" }, c.envelopeColor) }} />
@@ -233,7 +240,7 @@ export function EnvelopeEditor({ value, onChange, monogram }: { value: Json; onC
                   aria-label={col.label}
                   className={cn(
                     "h-8 w-8 rounded-full ring-1 ring-black/10 transition-transform hover:scale-110",
-                    c.liner.base.toUpperCase() === col.hex && "ring-2 ring-[#A67C52] ring-offset-2",
+                    c.liner.base.toUpperCase() === col.hex && "ring-2 ring-[#B07E5E] ring-offset-2",
                   )}
                   style={{ background: col.hex }}
                 />
@@ -250,7 +257,7 @@ export function EnvelopeEditor({ value, onChange, monogram }: { value: Json; onC
                   onClick={() => liner({ base: p.base, color: p.color, color2: p.color2, pattern: c.liner.pattern === "none" ? "damask" : c.liner.pattern })}
                   className={cn(
                     "flex items-center gap-2 rounded-md border px-2 py-1.5 text-left",
-                    c.liner.base.toUpperCase() === p.base && c.liner.color.toUpperCase() === p.color ? "border-[#A67C52] ring-1 ring-[#A67C52]" : "border-[#E5E7EB] hover:border-[#D6BFA4]",
+                    c.liner.base.toUpperCase() === p.base && c.liner.color.toUpperCase() === p.color ? "border-[#B07E5E] ring-1 ring-[#B07E5E]" : "border-[#E5E7EB] hover:border-[#DDB9AF]",
                   )}
                 >
                   <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10" style={{ background: p.base }}>
@@ -270,7 +277,7 @@ export function EnvelopeEditor({ value, onChange, monogram }: { value: Json; onC
                   key={p}
                   type="button"
                   onClick={() => liner({ pattern: p })}
-                  className={cn("overflow-hidden rounded-md border text-left", c.liner.pattern === p ? "border-[#A67C52] ring-1 ring-[#A67C52]" : "border-[#E5E7EB] hover:border-[#D6BFA4]")}
+                  className={cn("overflow-hidden rounded-md border text-left", c.liner.pattern === p ? "border-[#B07E5E] ring-1 ring-[#B07E5E]" : "border-[#E5E7EB] hover:border-[#DDB9AF]")}
                 >
                   <span className="block h-10" style={{ background: linerBackground({ ...c.liner, pattern: p }, c.envelopeColor, monogram) }} />
                   <span className="block truncate px-1.5 py-1 text-[10.5px] font-semibold text-[#4B5563]">{PATTERN_LABELS[p]}</span>
@@ -314,6 +321,13 @@ export function EnvelopeEditor({ value, onChange, monogram }: { value: Json; onC
           )}
           <Text label="Line under the date" value={c.letter.invited} onChange={(invited) => letter({ invited })} placeholder="You are Invited" />
           <TitleArtField label="Couple names" value={c.letter.names} onChange={(names) => letter({ names })} />
+          <Group title="Card text colours (empty = theme colour)">
+            <div className="grid gap-2 sm:grid-cols-3">
+              <ColorField label="Top label & date" value={c.letter.colors.label} onChange={(label) => letter({ colors: { ...c.letter.colors, label } })} allowEmpty />
+              <ColorField label="Accent line & monogram" value={c.letter.colors.accent} onChange={(accent) => letter({ colors: { ...c.letter.colors, accent } })} allowEmpty />
+              <ColorField label="Message & details" value={c.letter.colors.text} onChange={(text) => letter({ colors: { ...c.letter.colors, text } })} allowEmpty />
+            </div>
+          </Group>
           <Text label="Short message under the names" value={c.letter.message} onChange={(message) => letter({ message })} placeholder="e.g. Together with our families" long />
           <Toggle label="Venue" hint="From the Ceremony / Wedding tab" on={c.letter.showVenue} onChange={(showVenue) => letter({ showVenue })} />
           <Text label="Small line at the bottom" value={c.letter.footer} onChange={(footer) => letter({ footer })} placeholder="e.g. Formal invitation to follow" />
@@ -357,6 +371,9 @@ export function EnvelopeEditor({ value, onChange, monogram }: { value: Json; onC
           <Text label="Script line after opening" value={c.revealScript} onChange={(revealScript) => save({ revealScript })} />
           <Toggle label="Days-to-go line" on={c.showDaysToGo} onChange={(showDaysToGo) => save({ showDaysToGo })} />
           {c.showDaysToGo && <Text label="Days-to-go text ({days} = number)" value={c.daysToGo} onChange={(daysToGo) => save({ daysToGo })} />}
+          <ColorField label="Text colour (hint, days to go, titles)" value={c.colors.text} onChange={(text) => save({ colors: { ...c.colors, text } })} allowEmpty />
+          <ColorField label="Button colour" value={c.colors.button} onChange={(button) => save({ colors: { ...c.colors, button } })} allowEmpty />
+          <ColorField label="Button text colour" value={c.colors.buttonText} onChange={(buttonText) => save({ colors: { ...c.colors, buttonText } })} allowEmpty />
         </div>
       </Panel>
 
@@ -440,7 +457,7 @@ export function OpeningCardEditor({ value, onChange }: { value: Json; onChange: 
   const save = (p: Partial<OpeningCardContent>) => onChange({ ...c, ...p } as unknown as Json)
   return (
     <div className="space-y-2">
-      <p className="rounded-lg border border-[#EADCCB] bg-[#FFFCF8] px-3 py-2 text-[11px] leading-relaxed text-[#6B7280]">
+      <p className="rounded-lg border border-[#EED5CF] bg-[#FFFAF7] px-3 py-2 text-[11px] leading-relaxed text-[#6B7280]">
         The opening has <strong>3 layers</strong>: <strong>1 · Opening Card</strong> (optional, this tab) → <strong>2 · Loading Screen</strong> →{" "}
         <strong>3 · Envelope</strong>, then the Hero. Guests tap the card, the bow unties and the card opens like two doors onto the loading screen.
       </p>
@@ -476,8 +493,8 @@ export function OpeningCardEditor({ value, onChange }: { value: Json; onChange: 
       <div className={cn("space-y-2 transition-opacity", !c.show && "pointer-events-none select-none opacity-40")} aria-disabled={!c.show}>
 
       {/* Quick preview of the resting card with the ribbon line */}
-      <div className="flex justify-center rounded-lg border border-[#EADCCB] bg-[#F4EDE2] p-3">
-        <div className="relative aspect-[3/5] w-36 overflow-hidden rounded shadow-lg" style={{ background: c.images.card ? `url("${c.images.card}") center / cover` : "#FBF6EE" }}>
+      <div className="flex justify-center rounded-lg border border-[#EED5CF] bg-[#F5EAE5] p-3">
+        <div className="relative aspect-[3/5] w-36 overflow-hidden rounded shadow-lg" style={{ background: c.images.card ? `url("${c.images.card}") center / cover` : "#FBF3EF" }}>
           {c.images.band && (
             <div className="absolute inset-x-0 h-[7%] -translate-y-1/2" style={{ top: `${c.ribbonY}%`, background: `url("${c.images.band}") center / 100% 100%` }} />
           )}

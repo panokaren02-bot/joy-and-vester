@@ -85,7 +85,7 @@ export function DashboardModal({
         {/* Header */}
         <div className="flex shrink-0 items-center gap-2.5 border-b border-[#F3F4F6] px-4 py-3 sm:gap-3 sm:px-5">
           {icon && (
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF8F0] text-[#A67C52] [&_svg]:h-4 [&_svg]:w-4">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FDF3EF] text-[#B07E5E] [&_svg]:h-4 [&_svg]:w-4">
               {icon}
             </div>
           )}
@@ -134,8 +134,8 @@ export function DashboardModal({
         {busy && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/85">
             <div className="text-center">
-              <div className="mx-auto mb-3 h-12 w-12 animate-spin rounded-full border-4 border-[#E5E7EB] border-t-[#8B6F47]" />
-              <p className="text-sm font-semibold text-[#6B4423]">{busyLabel}</p>
+              <div className="mx-auto mb-3 h-12 w-12 animate-spin rounded-full border-4 border-[#E5E7EB] border-t-[#A0785E]" />
+              <p className="text-sm font-semibold text-[#7A4A3C]">{busyLabel}</p>
             </div>
           </div>
         )}
@@ -148,11 +148,11 @@ export function DashboardModal({
 /** Consistent field styles for dashboard forms */
 export const fieldLabelClass = "mb-1 block text-[11px] font-semibold text-[#4B5563] sm:text-xs"
 export const fieldInputClass =
-  "box-border block h-10 w-full min-w-0 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:ring-2 focus:ring-[#A67C52] focus:outline-none"
+  "box-border block h-10 w-full min-w-0 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:ring-2 focus:ring-[#B07E5E] focus:outline-none"
 export const modalCancelClass =
   "h-10 rounded-lg border border-[#E5E7EB] bg-white px-5 text-sm font-medium text-[#6B7280] hover:bg-gray-50 disabled:opacity-50"
 export const modalPrimaryClass =
-  "h-10 rounded-lg bg-gradient-to-r from-[#8B6F47] to-[#6B5335] px-6 text-sm font-semibold text-white shadow-sm hover:from-[#6B5335] hover:to-[#8B6F47] disabled:opacity-50"
+  "h-10 rounded-lg bg-gradient-to-r from-[#A0785E] to-[#6E4E46] px-6 text-sm font-semibold text-white shadow-sm hover:from-[#6E4E46] hover:to-[#A0785E] disabled:opacity-50"
 export const modalDangerClass =
   "h-10 rounded-lg bg-red-600 px-6 text-sm font-semibold text-white shadow-sm hover:bg-red-700 disabled:opacity-50"
 

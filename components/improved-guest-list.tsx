@@ -291,18 +291,18 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
   return (
     <div className="space-y-3 sm:space-y-6">
       {/* Compact summary — phones (status counts live on the filter chips below) */}
-      <div className="sm:hidden flex items-center justify-between rounded-lg border border-[#E5DACE] bg-white px-3 py-2 text-[11px] text-gray-500">
-        <span><strong className="text-sm text-[#8C6B4F]">{stats.total}</strong> invitations</span>
-        <span className="h-4 w-px bg-[#E5DACE]" aria-hidden />
+      <div className="sm:hidden flex items-center justify-between rounded-lg border border-[#EBD9D3] bg-white px-3 py-2 text-[11px] text-gray-500">
+        <span><strong className="text-sm text-[#9A7062]">{stats.total}</strong> invitations</span>
+        <span className="h-4 w-px bg-[#EBD9D3]" aria-hidden />
         <span><strong className="text-sm text-blue-700">{stats.totalPax}</strong> pax</span>
-        <span className="h-4 w-px bg-[#E5DACE]" aria-hidden />
+        <span className="h-4 w-px bg-[#EBD9D3]" aria-hidden />
         <span className="inline-flex items-center gap-1"><Star className="w-3 h-3 text-amber-500 fill-amber-500" /><strong className="text-sm text-purple-700">{stats.vip}</strong> VIP</span>
       </div>
 
       {/* Statistics Cards — tablets & desktop */}
       <div className="hidden sm:grid grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-4">
-        <div className="bg-white rounded-lg p-2.5 sm:p-4 border border-[#E5DACE] shadow-sm">
-          <div className="text-xl sm:text-2xl font-bold text-[#8C6B4F]">{stats.total}</div>
+        <div className="bg-white rounded-lg p-2.5 sm:p-4 border border-[#EBD9D3] shadow-sm">
+          <div className="text-xl sm:text-2xl font-bold text-[#9A7062]">{stats.total}</div>
           <div className="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wide leading-tight">Invitations</div>
         </div>
         <div className="bg-green-50 rounded-lg p-2.5 sm:p-4 border border-green-200 shadow-sm">
@@ -334,7 +334,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
           <input 
             type="search" 
             placeholder="Search name, role, or companion..." 
-            className="w-full h-10 sm:h-auto pl-9 sm:pl-10 pr-10 py-2 sm:py-2.5 bg-white border border-[#E5DACE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#BFA27C]"
+            className="w-full h-10 sm:h-auto pl-9 sm:pl-10 pr-10 py-2 sm:py-2.5 bg-white border border-[#EBD9D3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C7A090]"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -365,7 +365,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
                 type="button"
                 onClick={() => { setStatusFilter(chip.key); setVipFilter('all'); }}
                 className={`shrink-0 whitespace-nowrap rounded-full border px-3 h-8 text-[11px] font-semibold transition-colors ${
-                  active ? 'bg-[#8C6B4F] border-[#8C6B4F] text-white' : 'bg-white border-[#E5DACE] text-[#6E4C3A]'
+                  active ? 'bg-[#9A7062] border-[#9A7062] text-white' : 'bg-white border-[#EBD9D3] text-[#74483F]'
                 }`}
               >
                 {chip.label} <span className={active ? 'opacity-80' : 'text-gray-400'}>{chip.count}</span>
@@ -376,7 +376,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
             type="button"
             onClick={() => { setVipFilter(vipFilter === true ? 'all' : true); }}
             className={`shrink-0 whitespace-nowrap rounded-full border px-3 h-8 text-[11px] font-semibold transition-colors inline-flex items-center gap-1 ${
-              vipFilter === true ? 'bg-amber-500 border-amber-500 text-white' : 'bg-white border-[#E5DACE] text-[#6E4C3A]'
+              vipFilter === true ? 'bg-amber-500 border-amber-500 text-white' : 'bg-white border-[#EBD9D3] text-[#74483F]'
             }`}
           >
             <Star className="w-3 h-3" /> VIP
@@ -387,7 +387,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
           <select 
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="hidden sm:block h-11 sm:h-auto bg-white border border-[#E5DACE] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#BFA27C] text-sm"
+            className="hidden sm:block h-11 sm:h-auto bg-white border border-[#EBD9D3] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#C7A090] text-sm"
             aria-label="Filter by RSVP status"
           >
             <option value="all">All Status</option>
@@ -399,7 +399,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
           <select 
             value={String(vipFilter)}
             onChange={(e) => setVipFilter(e.target.value === 'all' ? 'all' : e.target.value === 'true')}
-            className="hidden sm:block h-11 sm:h-auto bg-white border border-[#E5DACE] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#BFA27C] text-sm"
+            className="hidden sm:block h-11 sm:h-auto bg-white border border-[#EBD9D3] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#C7A090] text-sm"
             aria-label="Filter by VIP"
           >
             <option value="all">All Guests</option>
@@ -411,7 +411,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
             onClick={handleExportCSV}
             variant="outline"
             size="sm"
-            className="h-9 text-xs sm:text-sm bg-white border-[#E5DACE] text-[#8C6B4F] hover:bg-[#F3E5CF]"
+            className="h-9 text-xs sm:text-sm bg-white border-[#EBD9D3] text-[#9A7062] hover:bg-[#F4E0D8]"
           >
             <Download className="w-4 h-4 mr-1.5 sm:mr-2" />
             Export CSV
@@ -419,7 +419,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
 
           <Button 
             onClick={() => { resetForm(); setShowModal(true); }}
-            className="h-9 text-xs sm:text-sm bg-[#8C6B4F] text-white hover:bg-[#6E4C3A]"
+            className="h-9 text-xs sm:text-sm bg-[#9A7062] text-white hover:bg-[#74483F]"
           >
             <Plus className="w-4 h-4 mr-1.5 sm:mr-2" />
             Add Guest
@@ -430,14 +430,14 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
       {/* Result count + clear filters */}
       <div className="flex items-center justify-between gap-3 sm:-mt-2 text-[11px] sm:text-sm text-gray-500">
         <span>
-          Showing <strong className="text-[#6E4C3A]">{filteredGuests.length}</strong>{' '}
+          Showing <strong className="text-[#74483F]">{filteredGuests.length}</strong>{' '}
           {filteredGuests.length === 1 ? 'invitation' : 'invitations'}
         </span>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={() => { setSearchTerm(''); setStatusFilter('all'); setVipFilter('all'); }}
-            className="font-medium text-[#8C6B4F] underline-offset-2 hover:underline py-1"
+            className="font-medium text-[#9A7062] underline-offset-2 hover:underline py-1"
           >
             Clear filters
           </button>
@@ -447,13 +447,13 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
       {/* Guest cards — phones */}
       <div className="md:hidden space-y-2">
         {filteredGuests.length === 0 ? (
-          <div className="bg-white rounded-lg border border-[#E5DACE] px-6 py-8 text-center text-gray-400">
+          <div className="bg-white rounded-lg border border-[#EBD9D3] px-6 py-8 text-center text-gray-400">
             <UsersIcon className="w-8 h-8 mx-auto mb-2 opacity-30" />
             <p className="text-xs">No guests found matching your filters</p>
           </div>
         ) : (
           filteredGuests.map(guest => (
-            <div key={guest.id} className="bg-white rounded-lg border border-[#E5DACE] shadow-sm px-3 py-2.5">
+            <div key={guest.id} className="bg-white rounded-lg border border-[#EBD9D3] shadow-sm px-3 py-2.5">
               {/* Name + status */}
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex items-center gap-1">
@@ -468,13 +468,13 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
 
               {/* Meta line */}
               <p className="mt-1 text-[11px] text-gray-500">
-                <span className="font-medium text-[#6E4C3A]">{guest.allowedGuests} pax</span>
+                <span className="font-medium text-[#74483F]">{guest.allowedGuests} pax</span>
                 {' · '}Table {guest.tableNumber || 'TBD'}
                 {guest.role && <>{' · '}{guest.role}</>}
               </p>
 
               {guest.companions && guest.companions.length > 0 && (
-                <p className="mt-0.5 text-[11px] italic text-[#8C6B4F] line-clamp-2">
+                <p className="mt-0.5 text-[11px] italic text-[#9A7062] line-clamp-2">
                   + {guest.companions.map(c => c.name || 'Unnamed').join(', ')}
                 </p>
               )}
@@ -484,7 +484,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
                 {guest.contact && (
                   <a
                     href={`tel:${guest.contact}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5DACE] text-[#6E4C3A] active:bg-[#F3E5CF]"
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#EBD9D3] text-[#74483F] active:bg-[#F4E0D8]"
                     aria-label={`Call ${guest.name}`}
                   >
                     <Phone className="w-3.5 h-3.5" />
@@ -493,7 +493,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
                 {guest.email && (
                   <a
                     href={`mailto:${guest.email}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E5DACE] text-[#6E4C3A] active:bg-[#F3E5CF]"
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-[#EBD9D3] text-[#74483F] active:bg-[#F4E0D8]"
                     aria-label={`Email ${guest.name}`}
                   >
                     <Mail className="w-3.5 h-3.5" />
@@ -505,7 +505,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
                 <div className="ml-auto flex shrink-0 gap-1.5">
                   <button
                     onClick={() => handleEdit(guest)}
-                    className="flex h-8 items-center gap-1 rounded-md border border-[#E5DACE] px-2.5 text-xs font-medium text-[#6E4C3A] active:bg-[#F3E5CF]"
+                    className="flex h-8 items-center gap-1 rounded-md border border-[#EBD9D3] px-2.5 text-xs font-medium text-[#74483F] active:bg-[#F4E0D8]"
                   >
                     <Edit2 className="w-3.5 h-3.5" /> Edit
                   </button>
@@ -525,10 +525,10 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
       </div>
 
       {/* Guest Table — tablets & desktop */}
-      <div className="hidden md:block bg-white rounded-xl shadow-sm border border-[#E5DACE] overflow-hidden">
+      <div className="hidden md:block bg-white rounded-xl shadow-sm border border-[#EBD9D3] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="bg-[#F3E5CF] text-[#6E4C3A]">
+            <thead className="bg-[#F4E0D8] text-[#74483F]">
               <tr>
                 <th className="px-6 py-3 font-semibold uppercase text-xs">Name & Companions</th>
                 <th className="px-6 py-3 font-semibold uppercase text-xs">Role</th>
@@ -539,7 +539,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
                 <th className="px-6 py-3 font-semibold uppercase text-xs text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5DACE]">
+            <tbody className="divide-y divide-[#EBD9D3]">
               {filteredGuests.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center text-gray-400">
@@ -559,7 +559,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
                         {guest.companions && guest.companions.length > 0 && (
                           <div className="mt-1 space-y-0.5">
                             {guest.companions.map((c, i) => (
-                              <div key={i} className="flex items-center space-x-1 text-[10px] text-[#8C6B4F] italic leading-tight">
+                              <div key={i} className="flex items-center space-x-1 text-[10px] text-[#9A7062] italic leading-tight">
                                 <UsersIcon className="w-2.5 h-2.5" />
                                 <span>{c.name || 'Unnamed'} ({c.relationship || 'Companion'})</span>
                               </div>
@@ -577,7 +577,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
                       {guest.contact && <div className="text-gray-500">{guest.contact}</div>}
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <span className="text-sm font-semibold text-[#8C6B4F]">{guest.allowedGuests}</span>
+                      <span className="text-sm font-semibold text-[#9A7062]">{guest.allowedGuests}</span>
                     </td>
                     <td className="px-6 py-4 text-center">
                       <span className="px-2 py-1 bg-gray-100 rounded text-xs font-bold text-gray-600">
@@ -741,17 +741,17 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
                       type="button"
                       onClick={() => setFormAllowedGuests(Math.max(1, formAllowedGuests - 1))}
                       disabled={formAllowedGuests <= 1}
-                      className="flex h-full w-10 shrink-0 items-center justify-center text-lg font-semibold text-[#8C6B4F] disabled:text-gray-300"
+                      className="flex h-full w-10 shrink-0 items-center justify-center text-lg font-semibold text-[#9A7062] disabled:text-gray-300"
                       aria-label="Fewer guests"
                     >
                       −
                     </button>
-                    <span className="flex-1 text-center text-sm font-bold text-[#6E4C3A]" aria-live="polite">{formAllowedGuests}</span>
+                    <span className="flex-1 text-center text-sm font-bold text-[#74483F]" aria-live="polite">{formAllowedGuests}</span>
                     <button
                       type="button"
                       onClick={() => setFormAllowedGuests(Math.min(20, formAllowedGuests + 1))}
                       disabled={formAllowedGuests >= 20}
-                      className="flex h-full w-10 shrink-0 items-center justify-center text-lg font-semibold text-[#8C6B4F] disabled:text-gray-300"
+                      className="flex h-full w-10 shrink-0 items-center justify-center text-lg font-semibold text-[#9A7062] disabled:text-gray-300"
                       aria-label="More guests"
                     >
                       +
@@ -787,8 +787,8 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
 
               {/* Companions */}
               {formAllowedGuests > 1 && (
-                <div className="rounded-lg border border-[#E5DACE] bg-[#FDFBF7] p-3">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold text-[#8C6B4F]">
+                <div className="rounded-lg border border-[#EBD9D3] bg-[#FDFBF7] p-3">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-[#9A7062]">
                     <UsersIcon className="w-3.5 h-3.5" />
                     Additional guests ({formAllowedGuests - 1})
                     <span className="font-normal text-gray-400">· optional</span>
@@ -895,7 +895,7 @@ export const ImprovedGuestList: React.FC<ImprovedGuestListProps> = ({
               <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium capitalize ${getStatusBadge(pendingDelete.status)}`}>
                 {pendingDelete.status === 'confirmed' ? 'attending' : pendingDelete.status}
               </span>
-              <span className="rounded-full bg-[#F3E5CF]/70 px-2 py-0.5 text-[10px] font-medium text-[#6E4C3A]">
+              <span className="rounded-full bg-[#F4E0D8]/70 px-2 py-0.5 text-[10px] font-medium text-[#74483F]">
                 {pendingDelete.allowedGuests} pax
               </span>
               <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600">

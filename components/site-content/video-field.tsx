@@ -11,9 +11,9 @@ import { videoSrc, youTubeId, youTubeThumb } from "@/lib/video-content"
  */
 
 const inputClass =
-  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#B07E5E]"
 const softBtn =
-  "inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#EADCCB] bg-[#FFF8F0] px-2.5 text-xs font-semibold text-[#8B6542] hover:bg-[#F8EBDD] disabled:opacity-50"
+  "inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#EED5CF] bg-[#FDF3EF] px-2.5 text-xs font-semibold text-[#9C6B5A] hover:bg-[#F8E6E1] disabled:opacity-50"
 
 const fileName = (src: string) => decodeURIComponent(src.split("/").pop() ?? src)
 
@@ -104,7 +104,7 @@ export function VideoField({ value, onChange }: { value: string; onChange: (v: s
       }}
       className={cn(
         "relative space-y-2 rounded-lg border border-dashed p-2 transition-colors",
-        dragging ? "border-[#A67C52] bg-[#FFF8F0]" : "border-[#E5E7EB] bg-white",
+        dragging ? "border-[#B07E5E] bg-[#FDF3EF]" : "border-[#E5E7EB] bg-white",
       )}
     >
       {/* preview */}
@@ -126,11 +126,11 @@ export function VideoField({ value, onChange }: { value: string; onChange: (v: s
           </div>
         )}
         {busy && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/85 text-xs font-semibold text-[#8B6542]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/85 text-xs font-semibold text-[#9C6B5A]">
             <Loader2 className="h-5 w-5 animate-spin" />
             Uploading… {progress}%
-            <span className="h-1.5 w-2/3 overflow-hidden rounded-full bg-[#EADCCB]">
-              <span className="block h-full bg-[#A67C52] transition-[width]" style={{ width: `${progress}%` }} />
+            <span className="h-1.5 w-2/3 overflow-hidden rounded-full bg-[#EED5CF]">
+              <span className="block h-full bg-[#B07E5E] transition-[width]" style={{ width: `${progress}%` }} />
             </span>
           </div>
         )}
@@ -142,7 +142,7 @@ export function VideoField({ value, onChange }: { value: string; onChange: (v: s
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={busy}
-          className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#A67C52] px-3 text-xs font-semibold text-white hover:bg-[#8B6542] disabled:opacity-50"
+          className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#B07E5E] px-3 text-xs font-semibold text-white hover:bg-[#9C6B5A] disabled:opacity-50"
         >
           {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
           {busy ? "Uploading…" : "Upload video"}
@@ -163,10 +163,10 @@ export function VideoField({ value, onChange }: { value: string; onChange: (v: s
 
       {/* videos already on the site */}
       {picking && (
-        <div className="rounded-md border border-[#EADCCB] bg-[#FFFCF8] p-1.5">
+        <div className="rounded-md border border-[#EED5CF] bg-[#FFFAF7] p-1.5">
           <div className="mb-1 flex items-center justify-between px-1">
-            <span className="text-[11px] font-semibold text-[#8B6542]">Videos on the site</span>
-            <button type="button" onClick={() => setPicking(false)} className="rounded p-0.5 text-[#9CA3AF] hover:text-[#6B4423]" aria-label="Close">
+            <span className="text-[11px] font-semibold text-[#9C6B5A]">Videos on the site</span>
+            <button type="button" onClick={() => setPicking(false)} className="rounded p-0.5 text-[#9CA3AF] hover:text-[#7A4A3C]" aria-label="Close">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -187,13 +187,13 @@ export function VideoField({ value, onChange }: { value: string; onChange: (v: s
                       setPicking(false)
                     }}
                     className={cn(
-                      "flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-[#F8EBDD]",
-                      v === value ? "font-semibold text-[#6B4423]" : "text-[#374151]",
+                      "flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-[#F8E6E1]",
+                      v === value ? "font-semibold text-[#7A4A3C]" : "text-[#374151]",
                     )}
                   >
-                    <Film className="h-3.5 w-3.5 shrink-0 text-[#A67C52]" />
+                    <Film className="h-3.5 w-3.5 shrink-0 text-[#B07E5E]" />
                     <span className="min-w-0 flex-1 truncate">{fileName(v)}</span>
-                    {v === value && <Check className="h-3.5 w-3.5 shrink-0 text-[#A67C52]" />}
+                    {v === value && <Check className="h-3.5 w-3.5 shrink-0 text-[#B07E5E]" />}
                   </button>
                 </li>
               ))}
@@ -222,7 +222,7 @@ export function VideoField({ value, onChange }: { value: string; onChange: (v: s
       {error && <p className="text-xs text-red-600">{error}</p>}
 
       {dragging && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-[#FFF8F0]/80 text-xs font-semibold text-[#A67C52]">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-lg bg-[#FDF3EF]/80 text-xs font-semibold text-[#B07E5E]">
           <Upload className="mr-1.5 h-4 w-4" /> Drop to upload
         </div>
       )}

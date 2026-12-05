@@ -62,25 +62,25 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  /* Primary: light blue #AFC8E6 */
-  --primary: #AFC8E6;
+  /* Primary: rose #B86E74 */
+  --primary: #B86E74;
   --primary-foreground: oklch(0.145 0 0);
-  /* Secondary: dusty pink #D8B0B0 */
-  --secondary: #D8B0B0;
+  /* Secondary: dusty pink #E3B1AA */
+  --secondary: #E3B1AA;
   --secondary-foreground: oklch(0.145 0 0);
   /* Sage mapped to secondary */
-  --sage: #D8B0B0;
+  --sage: #E3B1AA;
   /* Muted/light surfaces: cream #F1EDE2 */
-  --muted: #F1EDE2;
+  --muted: #F8EEE9;
   --muted-foreground: oklch(0.145 0 0);
-  /* Accent: dusty pink #D8B0B0 */
-  --accent: #D8B0B0;
+  /* Accent: dusty pink #E3B1AA */
+  --accent: #E3B1AA;
   --accent-foreground: oklch(0.145 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: #AFC8E6;
+  --ring: #B86E74;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -89,12 +89,12 @@
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #AFC8E6;
+  --sidebar-primary: #B86E74;
   --sidebar-primary-foreground: oklch(0.145 0 0);
-  --sidebar-accent: #D8B0B0;
+  --sidebar-accent: #E3B1AA;
   --sidebar-accent-foreground: oklch(0.145 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: #AFC8E6;
+  --sidebar-ring: #B86E74;
 }
 
 .dark {
@@ -104,21 +104,21 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.145 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: #AFC8E6;
+  --primary: #B86E74;
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: #D8B0B0;
+  --secondary: #E3B1AA;
   --secondary-foreground: oklch(0.985 0 0);
   /* Sage for dark mode */
-  --sage: #D8B0B0;
-  --muted: #F1EDE2;
+  --sage: #E3B1AA;
+  --muted: #F8EEE9;
   --muted-foreground: oklch(0.145 0 0);
-  --accent: #D8B0B0;
+  --accent: #E3B1AA;
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
   --border: oklch(0.269 0 0);
   --input: oklch(0.269 0 0);
-  --ring: #AFC8E6;
+  --ring: #B86E74;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -126,12 +126,12 @@
   --chart-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: #AFC8E6;
+  --sidebar-primary: #B86E74;
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: #D8B0B0;
+  --sidebar-accent: #E3B1AA;
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: #AFC8E6;
+  --sidebar-ring: #B86E74;
 }
 
 /* Palette lives in a non-inline @theme: utilities like bg-motif-deep read var(--color-motif-deep),
@@ -140,26 +140,29 @@
   /* ─── Motif palette — edit here, affects every component ─── */
 /* ==========================================
    MOTIF COLORS
-   Theme: Dusty Pink + Champagne White + Ivory (classic chandelier)
+   Theme: Ivory + Dusty Blush + Champagne with Gold Foil (Blush & Gold Foil)
    (first-paint fallback — the dashboard's Theme & Colours sets these at runtime)
 ========================================== */
 
 /* Background */
---color-motif-cream:   #FFFBF6; /* Ivory */
+--color-motif-cream:   #FCEEEC; /* Petal pink */
 
 /* Primary Highlight */
---color-motif-yellow:  #E9D8BC; /* Champagne */
+--color-motif-yellow:  #EBD3B0; /* Champagne */
 
 /* Secondary */
---color-motif-soft:    #FFFBF6; /* Soft ivory sections */
---color-motif-accent:  #D6668A; /* Cameo pink */
+--color-motif-soft:    #FCEEEC; /* Soft pink sections */
+--color-motif-accent:  #BC7F78; /* Rose gold */
 
 /* Primary Brand */
---color-motif-deep:    #B5486A; /* Vintage rose */
---color-motif-medium:  #E8899A; /* Rose dust */
+--color-motif-deep:    #B0726E; /* Dusty rose */
+--color-motif-medium:  #E3B1AA; /* Blush */
+
+/* Navigation bar — dusty rose */
+--color-nav:           #B86E74; /* same rose as the buttons */
 
 /* Neutral */
---color-motif-silver:  #F7EDE6; /* Champagne white alternate backgrounds */
+--color-motif-silver:  #F8E1E0; /* Petal pink alternate backgrounds */
 
 /* ==========================================
    WELCOME SECTION
@@ -169,20 +172,20 @@
 --color-welcome-bg-soft:   color-mix(in srgb, var(--color-motif-cream) 25%, white);
 
 /* Paragraphs */
---color-welcome-text:      #4A3439;
---color-welcome-text-soft: #8A7378;
+--color-welcome-text:      #6A4448;
+--color-welcome-text-soft: #957073;
 
 /* Small Headings */
---color-welcome-heading:   #B5486A;
+--color-welcome-heading:   #B0726E;
 
 /* Script Font */
---color-welcome-script:    #D6668A;
+--color-welcome-script:    #BC7F78;
 
 /* Main Hero Heading */
---color-welcome-navy:      #8E3355;
+--color-welcome-navy:      #A0605E;
 
 /* Buttons / Decorative Lines / Icons */
---color-welcome-green:     #B5486A;
+--color-welcome-green:     #B86E74;
 }
 
 @theme inline {
@@ -320,12 +323,12 @@ html {
 
 /* Updated scrollbar color to primary */
 ::-webkit-scrollbar-thumb {
-  background: #AFC8E6;
+  background: #B86E74;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D8B0B0;
+  background: #E3B1AA;
 }
 
 /* Shimmer animation for countdown cards */

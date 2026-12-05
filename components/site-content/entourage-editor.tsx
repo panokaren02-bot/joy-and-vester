@@ -29,7 +29,7 @@ function CategoryPicker({ label, value, onChange, found }: { label: string; valu
       <span className={labelClass}>{label}</span>
       <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white p-1.5">
         {value.map((c) => (
-          <span key={c} className="inline-flex items-center gap-1 rounded-full bg-[#FFF3E6] px-2 py-0.5 text-xs font-semibold text-[#8B6542]">
+          <span key={c} className="inline-flex items-center gap-1 rounded-full bg-[#FCEDE8] px-2 py-0.5 text-xs font-semibold text-[#9C6B5A]">
             {c}
             <button type="button" onClick={() => onChange(value.filter((x) => x !== c))} aria-label={`Remove ${c}`} className="hover:text-red-600">
               <X className="h-3 w-3" />
@@ -53,7 +53,7 @@ function CategoryPicker({ label, value, onChange, found }: { label: string; valu
         <div className="mt-1 flex flex-wrap gap-1">
           <span className="text-[10.5px] text-[#9CA3AF]">In your list:</span>
           {suggestions.map((c) => (
-            <button key={c} type="button" onClick={() => add(c)} className="rounded-full border border-dashed border-[#D6BFA4] px-2 text-[10.5px] text-[#8B6542] hover:bg-[#FFF8F0]">
+            <button key={c} type="button" onClick={() => add(c)} className="rounded-full border border-dashed border-[#DDB9AF] px-2 text-[10.5px] text-[#9C6B5A] hover:bg-[#FDF3EF]">
               + {c}
             </button>
           ))}
@@ -93,7 +93,7 @@ function BlockCard({ b, index, count, open, onOpen, onChange, onMove, onRemove, 
       <div className="flex items-center gap-1.5 px-2 py-1.5">
         <button type="button" onClick={onOpen} className="flex min-w-0 flex-1 items-center gap-2 text-left">
           <span className="w-5 shrink-0 text-center text-[11px] font-semibold text-[#9CA3AF]">{index + 1}</span>
-          <Icon className="h-4 w-4 shrink-0 text-[#A67C52]" />
+          <Icon className="h-4 w-4 shrink-0 text-[#B07E5E]" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-medium text-[#374151]">{name || KIND_LABEL[b.kind]}</span>
             <span className="block truncate text-[11px] text-[#9CA3AF]">{summary}</span>
@@ -191,7 +191,7 @@ export function EntourageEditor({ value, onChange }: { value: Json; onChange: (v
 
   return (
     <div className="space-y-2">
-      <p className="rounded-lg border border-[#EADCCB] bg-[#FFFCF8] px-3 py-2 text-[11px] leading-relaxed text-[#6B7280]">
+      <p className="rounded-lg border border-[#EED5CF] bg-[#FFFAF7] px-3 py-2 text-[11px] leading-relaxed text-[#6B7280]">
         The <strong>names</strong> come from <strong>Entourage &amp; Sponsors</strong>. Here you decide the <strong>order</strong> of the blocks, their titles,
         <strong> one or two columns</strong>, and which <strong>categories</strong> each block shows (matched to each person’s RoleCategory).
       </p>
@@ -242,7 +242,7 @@ export function EntourageEditor({ value, onChange }: { value: Json; onChange: (v
               key={k}
               type="button"
               onClick={() => addBlock(k)}
-              className="inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#A67C52] hover:border-[#A67C52] hover:bg-[#FFF8F0]"
+              className="inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#B07E5E] hover:border-[#B07E5E] hover:bg-[#FDF3EF]"
             >
               <Plus className="h-3.5 w-3.5" /> {KIND_LABEL[k]}
             </button>

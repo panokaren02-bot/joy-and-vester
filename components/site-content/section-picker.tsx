@@ -53,17 +53,17 @@ export function MobileSectionPicker({ items, active, onChoose }: { items: Picker
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-3 rounded-xl border border-[#EADCCB] bg-white px-3 py-2.5 text-left shadow-sm active:bg-[#FFF8F0]"
+        className="flex w-full items-center gap-3 rounded-xl border border-[#EED5CF] bg-white px-3 py-2.5 text-left shadow-sm active:bg-[#FDF3EF]"
         aria-haspopup="dialog"
       >
-        <span className="flex h-9 min-w-9 shrink-0 items-center justify-center rounded-lg bg-[#A67C52] px-1.5 text-xs font-bold text-white">
+        <span className="flex h-9 min-w-9 shrink-0 items-center justify-center rounded-lg bg-[#B07E5E] px-1.5 text-xs font-bold text-white">
           {index + 1}/{items.length}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">Now editing</span>
           <span className="block truncate text-sm font-semibold text-[#111827]">{current?.label ?? "Choose a section"}</span>
         </span>
-        <span className="flex shrink-0 items-center gap-1 rounded-md bg-[#FFF8F0] px-2.5 py-1.5 text-xs font-semibold text-[#8B6542]">
+        <span className="flex shrink-0 items-center gap-1 rounded-md bg-[#FDF3EF] px-2.5 py-1.5 text-xs font-semibold text-[#9C6B5A]">
           Change <ChevronDown className="h-3.5 w-3.5" />
         </span>
       </button>
@@ -96,7 +96,7 @@ export function MobileSectionPicker({ items, active, onChoose }: { items: Picker
             </div>
 
             {/* Search */}
-            <label className="mx-4 mt-2 flex shrink-0 items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 focus-within:border-[#A67C52] focus-within:bg-white">
+            <label className="mx-4 mt-2 flex shrink-0 items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 focus-within:border-[#B07E5E] focus-within:bg-white">
               <Search className="h-4 w-4 shrink-0 text-[#9CA3AF]" />
               <input
                 ref={searchRef}
@@ -115,7 +115,7 @@ export function MobileSectionPicker({ items, active, onChoose }: { items: Picker
 
             {/* Legend */}
             <p className="flex shrink-0 items-center gap-1.5 px-4 pb-1.5 pt-2.5 text-[11px] text-[#6B7280]">
-              <span className="rounded-full bg-[#F3E8DA] px-1.5 py-px text-[10px] font-semibold text-[#8B6542]">Edited</span>
+              <span className="rounded-full bg-[#F4E5E0] px-1.5 py-px text-[10px] font-semibold text-[#9C6B5A]">Edited</span>
               = you already changed this part{editedCount ? ` (${editedCount} of ${items.length})` : ""}
             </p>
 
@@ -131,20 +131,20 @@ export function MobileSectionPicker({ items, active, onChoose }: { items: Picker
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors",
-                      isActive ? "border-[#A67C52] bg-[#FFF8F0]" : "border-[#EEF0F3] bg-white active:bg-[#FFF8F0]",
+                      isActive ? "border-[#B07E5E] bg-[#FDF3EF]" : "border-[#EEF0F3] bg-white active:bg-[#FDF3EF]",
                     )}
                   >
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
-                        <span className={cn("truncate text-sm font-semibold", isActive ? "text-[#6B4423]" : "text-[#1F2937]")}>{item.label}</span>
+                        <span className={cn("truncate text-sm font-semibold", isActive ? "text-[#7A4A3C]" : "text-[#1F2937]")}>{item.label}</span>
                         {item.edited && (
-                          <span className="shrink-0 rounded-full bg-[#F3E8DA] px-1.5 py-px text-[10px] font-semibold text-[#8B6542]">Edited</span>
+                          <span className="shrink-0 rounded-full bg-[#F4E5E0] px-1.5 py-px text-[10px] font-semibold text-[#9C6B5A]">Edited</span>
                         )}
                       </span>
                       {item.hint && <span className="mt-0.5 block truncate text-xs text-[#6B7280]">{item.hint}</span>}
                     </span>
                     {isActive ? (
-                      <Check className="h-4 w-4 shrink-0 text-[#A67C52]" aria-label="Currently open" />
+                      <Check className="h-4 w-4 shrink-0 text-[#B07E5E]" aria-label="Currently open" />
                     ) : (
                       <ChevronRight className="h-4 w-4 shrink-0 text-[#D1D5DB]" aria-hidden />
                     )}
@@ -154,7 +154,7 @@ export function MobileSectionPicker({ items, active, onChoose }: { items: Picker
               {shown.length === 0 && (
                 <div className="py-8 text-center">
                   <p className="text-sm font-semibold text-[#374151]">Nothing matches “{query}”</p>
-                  <button type="button" onClick={() => setQuery("")} className="mt-2 text-xs font-semibold text-[#8B6542] underline">
+                  <button type="button" onClick={() => setQuery("")} className="mt-2 text-xs font-semibold text-[#9C6B5A] underline">
                     Show all parts
                   </button>
                 </div>

@@ -28,7 +28,7 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://gilbert-and-kamee
 const host = SITE_URL.replace(/^https?:\/\//, "")
 
 const inputClass =
-  "block w-full min-w-0 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+  "block w-full min-w-0 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#B07E5E]"
 
 /** Centre-crop to 1200×630 and lower JPG quality until it's under 300 KB. */
 async function toPreviewJpeg(file: File): Promise<{ data: string; bytes: number }> {
@@ -195,7 +195,7 @@ export function LinkPreviewEditor({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#A67C52] px-3.5 text-sm font-semibold text-white hover:bg-[#8B6542] disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#B07E5E] px-3.5 text-sm font-semibold text-white hover:bg-[#9C6B5A] disabled:opacity-50"
           >
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
             {busy ? "Preparing…" : value.previewImage ? "Replace image" : "Upload image"}

@@ -52,28 +52,40 @@ export const TEXT_SIZES: { id: TextSize; label: string; scale: number }[] = [
 ]
 
 /**
- * Joy & Vester — dusty pink, champagne white and ivory (classic chandelier wedding).
- * Palette: Blush Veil #F7C8D4 · Petal Haze #F2A7B9 · Rose Dust #E8899A · Cameo Pink #D6668A ·
- * Vintage Rose #B5486A · Berry Rose #8E3355 · Dusk Bloom #5E1D35
+ * Blush & Gold Foil — ivory cards, dusty-blush paper, gold-foil script and a rose-gold wax seal.
+ * Palette: Ivory #FFFAF5 · Petal #F8E8E3 · Blush #E3B1AA · Dusty Rose #B98576 · Champagne #EBD3B0 ·
+ * Rose Gold #BC7F78 · Dusty Rose #B0726E · Rose Bronze #A0605E · Rosy Cocoa #6A4448
  */
 export const DEFAULT_THEME: Theme = {
-  preset: "blush-champagne",
+  preset: "blush-gold-foil",
   colors: {
-    card: "#FFFBF6", // ivory
-    heading: "#8E3355", // Berry Rose
-    label: "#B5486A", // Vintage Rose
-    text: "#4A3439",
-    script: "#D6668A", // Cameo Pink
-    accent: "#B5486A", // Vintage Rose — buttons, lines, icons
-    border: "#B5486A",
+    card: "#FCEEEC", // petal pink
+    heading: "#A0605E", // Rose bronze
+    label: "#B0726E", // Dusty rose
+    text: "#6A4448", // Rosy cocoa
+    script: "#BC7F78", // Rose gold
+    accent: "#B86E74", // Rose — buttons, lines, icons
+    border: "#B0726E", // Dusty rose
     onBackground: "#FFFFFF",
   },
-  silk: { enabled: true, color: "#C9788A", speed: 8, scale: 0.9, rotation: 0.3, noise: 0 }, // dusty pink
+  silk: { enabled: true, color: "#C79288", speed: 8, scale: 0.9, rotation: 0.3, noise: 0 }, // dusty rose
   textSize: "default",
 }
 
 export const THEME_PRESETS: { id: string; label: string; colors: ThemeColors; silk: string }[] = [
-  { id: "blush-champagne", label: "Blush & Champagne", colors: DEFAULT_THEME.colors, silk: "#C9788A" },
+  { id: "blush-gold-foil", label: "Blush & Gold Foil", colors: DEFAULT_THEME.colors, silk: "#C79288" },
+  {
+    id: "blush-burgundy",
+    label: "Blush & Burgundy",
+    colors: { card: "#FFF8F3", heading: "#6B1E2E", label: "#7A2335", text: "#4A1F28", script: "#8C2F45", accent: "#B8703F", border: "#7A2335", onBackground: "#FFFFFF" },
+    silk: "#DFA9A2",
+  },
+  {
+    id: "blush-champagne",
+    label: "Blush & Champagne",
+    colors: { card: "#FFFBF6", heading: "#8E3355", label: "#B5486A", text: "#4A3439", script: "#D6668A", accent: "#B5486A", border: "#B5486A", onBackground: "#FFFFFF" },
+    silk: "#C9788A",
+  },
   {
     id: "terracotta",
     label: "Terracotta",

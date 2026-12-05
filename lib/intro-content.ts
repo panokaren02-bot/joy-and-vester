@@ -19,6 +19,8 @@ export interface TitleArt {
   tint: boolean
   text: string
   font: TitleFont
+  /** Colour of the text, or of the image when tinted ("" = theme colour) */
+  color: string
 }
 
 export interface LoadingScreenContent {
@@ -38,6 +40,12 @@ export interface LoadingScreenContent {
   showProgress: boolean
   showParticles: boolean
   showCorners: boolean
+  /** "" = theme colour */
+  colors: {
+    /** Venue, rolling messages, progress, faded date */
+    text: string
+    monogram: string
+  }
 }
 
 /** Envelope liner designs (inside of the flap and pocket) */
@@ -109,6 +117,15 @@ export interface EnvelopeContent {
     /** Important details at the bottom of the card (one per line; placeholders like {ceremonyTime} work) */
     showDetails: boolean
     details: string
+    /** Colours of the card's text ("" = theme colour) */
+    colors: {
+      /** Line under the date, couple-name text, monogram, first details line */
+      accent: string
+      /** Top label and date */
+      label: string
+      /** Message, venue, footer, details */
+      text: string
+    }
   }
   photos: {
     /** Three polaroids, two (left and right) or none */
@@ -124,6 +141,13 @@ export interface EnvelopeContent {
   showCorners: boolean
   showGhostDate: boolean
   showParticles: boolean
+  /** Colours around the envelope ("" = theme colour) */
+  colors: {
+    /** Hint, days-to-go, title and script line after opening */
+    text: string
+    button: string
+    buttonText: string
+  }
 }
 
 export interface HeroContent {
@@ -142,7 +166,7 @@ export interface HeroContent {
   buttonLink: string
 }
 
-const art = (a: Partial<TitleArt>): TitleArt => ({ mode: "image", image: "", tint: true, text: "", font: "script", ...a })
+const art = (a: Partial<TitleArt>): TitleArt => ({ mode: "image", image: "", tint: true, text: "", font: "script", color: "", ...a })
 
 export const DEFAULT_LOADING_SCREEN: LoadingScreenContent = {
   show: true,
@@ -159,6 +183,7 @@ export const DEFAULT_LOADING_SCREEN: LoadingScreenContent = {
   showProgress: true,
   showParticles: true,
   showCorners: true,
+  colors: { text: "", monogram: "" },
 }
 
 export const DEFAULT_ENVELOPE: EnvelopeContent = {
@@ -166,9 +191,9 @@ export const DEFAULT_ENVELOPE: EnvelopeContent = {
   speed: "normal",
   look: "realistic",
   backdrop: DEFAULT_LOADER_BACKDROP,
-  envelopeColor: "#E76A32",
-  seal: { style: "css", color: "#F8C454", image: "", showMonogram: true, monogramColor: "#5B1F2E" },
-  liner: { pattern: "none", base: "", color: "#D9B66F", color2: "", image: "", opacity: 0.55, foil: true },
+  envelopeColor: "#DDA59E",
+  seal: { style: "css", color: "#C08A5B", image: "", showMonogram: true, monogramColor: "#7A4E2C" },
+  liner: { pattern: "none", base: "", color: "#C9A15A", color2: "", image: "", opacity: 0.55, foil: true },
   letter: {
     paperColor: "",
     showMonogram: false,
@@ -182,6 +207,7 @@ export const DEFAULT_ENVELOPE: EnvelopeContent = {
     footer: "",
     showDetails: true,
     details: "{ceremonyTime}\n{venue}\nRSVP by {rsvpDeadline}",
+    colors: { accent: "", label: "", text: "" },
   },
   photos: { layout: "three", images: ["/images/envelope1.webp", "/images/envelope2.webp", "/images/envelope3.webp"] },
   hint: "Tap the Seal to Open",
@@ -193,6 +219,7 @@ export const DEFAULT_ENVELOPE: EnvelopeContent = {
   showCorners: true,
   showGhostDate: true,
   showParticles: true,
+  colors: { text: "", button: "", buttonText: "" },
 }
 
 export const DEFAULT_HERO: HeroContent = {
@@ -318,6 +345,11 @@ export function mixHex(a: string, b: string, t: number): string {
 
 export const safeColor = (v: string, d: string) => (HEX.test(v.trim()) ? v.trim() : d)
 
+/** CSS variables from optional colours: only the ones set to a valid hex are kept (the rest fall back to the theme). */
+export function colorVars(map: Record<string, string | undefined>): Record<string, string> {
+  return Object.fromEntries(Object.entries(map).filter((e): e is [string, string] => HEX.test((e[1] ?? "").trim())).map(([k, v]) => [k, v.trim()]))
+}
+
 /** CSS variables that recolour the envelope, seal and liner (see envelope-invite.css). */
 export function envelopeCssVars(c: EnvelopeContent, monogram = ""): Record<string, string> {
   const env = safeColor(c.envelopeColor, DEFAULT_ENVELOPE.envelopeColor)
@@ -348,7 +380,7 @@ const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(sv
  * Colours are hex; `o` is the pattern strength (fill/stroke opacity).
  */
 export function linerBackground(l: EnvelopeContent["liner"], envelope = DEFAULT_ENVELOPE.envelopeColor, monogram = ""): string {
-  const col = safeColor(l.color, "#D9B66F")
+  const col = safeColor(l.color, "#C9A15A")
   // empty = a soft light tint of the envelope (like a matching tissue liner)
   const base = HEX.test(l.base.trim()) ? l.base.trim() : mixHex(safeColor(envelope, DEFAULT_ENVELOPE.envelopeColor), "#ffffff", 0.72)
   const o = Math.max(0.05, Math.min(1, l.opacity))

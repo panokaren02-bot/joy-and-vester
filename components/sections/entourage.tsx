@@ -190,12 +190,16 @@ function sortForBlock(members: EntourageMember[]) {
 function SectionTitle({ children, align = "center", className = "" }: { children: React.ReactNode; align?: "left" | "center" | "right"; className?: string }) {
   const textAlign = align === "right" ? "text-right" : align === "left" ? "text-left" : "text-center"
   return (
-    <h3
+    <motion.h3
       className={`relative ${cinzel.className} ${ct.sectionTitle} mb-1.5 font-semibold uppercase leading-tight tracking-[0.1em] sm:mb-2 sm:tracking-[0.14em] md:mb-2.5 md:tracking-[0.16em] ${textAlign} ${className}`}
       style={{ color: palette.heading }}
+      initial={{ opacity: 0, y: 10, letterSpacing: "0.3em" }}
+      whileInView={{ opacity: 1, y: 0, letterSpacing: "0.14em" }}
+      viewport={{ once: true, margin: "-30px" }}
+      transition={{ duration: 0.9, ease: EASE }}
     >
       {children}
-    </h3>
+    </motion.h3>
   )
 }
 
@@ -207,13 +211,14 @@ function NameItem({ member, align = "center", showRole = true, i = 0 }: { member
   return (
     <motion.div
       className={`relative flex w-full min-w-0 max-w-full flex-col ${containerAlign} justify-center py-0.5 sm:py-1`}
-      initial={{ opacity: 0, y: 8 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      // columns slide in toward the middle; centred names rise
+      initial={{ opacity: 0, x: align === "right" ? -18 : align === "left" ? 18 : 0, y: align === "center" ? 10 : 4 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-20px" }}
-      transition={{ duration: 0.6, delay: Math.min(i, 10) * 0.05, ease: EASE }}
+      transition={{ duration: 0.7, delay: Math.min(i, 10) * 0.06, ease: EASE }}
     >
       <p
-        className={`font-goudy-italic relative max-w-full overflow-hidden text-ellipsis whitespace-nowrap font-medium normal-case ${textAlign}`}
+        className={`font-goudy-italic relative max-w-full text-balance break-words font-medium normal-case ${textAlign}`}
         style={{ ...nameStyle, color: palette.heading }}
         title={displayName}
       >
@@ -221,7 +226,7 @@ function NameItem({ member, align = "center", showRole = true, i = 0 }: { member
       </p>
       {showRole && member.roleTitle && (
         <p
-          className={`relative ${ct.role} mt-0.5 max-w-full overflow-hidden text-ellipsis whitespace-nowrap font-medium uppercase leading-tight tracking-wide ${textAlign}`}
+          className={`relative ${ct.role} mt-0.5 max-w-full break-words font-medium uppercase leading-tight tracking-wide ${textAlign}`}
           style={{ color: palette.label }}
           title={member.roleTitle}
         >
@@ -273,7 +278,14 @@ function GroupNames({ members, layout, showRoles }: { members: EntourageMember[]
 function Divider() {
   return (
     <div className="mb-2 flex justify-center py-2 sm:mb-2.5 sm:py-2.5 md:mb-3 md:py-3">
-      <div className="h-px w-full max-w-md" style={dividerLineStyle} />
+      <motion.div
+        className="h-px w-full max-w-md origin-center"
+        style={dividerLineStyle}
+        initial={{ scaleX: 0, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={{ once: true, margin: "-20px" }}
+        transition={{ duration: 1.1, ease: EASE }}
+      />
     </div>
   )
 }
@@ -497,10 +509,10 @@ export function Entourage() {
                     <motion.div
                       key={`${b.kind}-${b.title}-${b.leftTitle}-${i}`}
                       className="mb-2 sm:mb-2.5 md:mb-3"
-                      initial={{ opacity: 0, y: 22 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-40px" }}
-                      transition={{ duration: 0.8, ease: EASE }}
+                      initial={{ opacity: 0, y: 32, scale: 0.98, filter: "blur(6px)" }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.9, ease: EASE }}
                     >
                       {/* no line right after a heading */}
                       {i > 0 && visible[i - 1].kind !== "heading" && <Divider />}

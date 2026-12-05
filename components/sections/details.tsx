@@ -205,7 +205,7 @@ function DressCodePaletteHeader({ title, subtitle, label, note }: { title: strin
           </p>
         )}
         {note && (
-          <p className="font-goudy-italic mt-1.5 text-[10px] italic leading-relaxed sm:mt-2 sm:text-xs md:text-sm">{note}</p>
+          <p className="font-goudy-italic mt-1.5 whitespace-pre-line text-xs italic leading-relaxed sm:mt-2 sm:text-sm md:text-base">{note}</p>
         )}
       </div>
     </div>
@@ -359,18 +359,30 @@ function AttirePaletteGroup({
   return (
     <div className="space-y-2 sm:space-y-2.5">
       <p
-        className={`${cinzel.className} text-center ${ct.labelSm} uppercase tracking-[0.16em] font-semibold`}
+        className={`${cinzel.className} text-center ${ct.label} uppercase tracking-[0.16em] font-semibold`}
         style={{ color: detailText.label }}
       >
         {label}
       </p>
       {colors ? <ColorPalette colors={colors} /> : null}
       <p
-        className={`font-goudy-italic ${ct.body} px-1 text-center leading-relaxed`}
+        className={`font-goudy-italic ${ct.bodyLg} whitespace-pre-line px-1 text-center leading-relaxed`}
         style={{ color: detailText.body }}
       >
         {description}
       </p>
+    </div>
+  )
+}
+
+/** Thin line with a small dot, between attire groups */
+function AttireGroupDivider() {
+  const line = "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-motif-deep) 40%, transparent), transparent)"
+  return (
+    <div className="flex items-center justify-center gap-2 py-1 sm:py-2" aria-hidden>
+      <span className="h-px w-16 sm:w-24" style={{ background: line }} />
+      <span className="h-1 w-1 rounded-full" style={{ background: "color-mix(in srgb, var(--color-motif-deep) 55%, transparent)" }} />
+      <span className="h-px w-16 sm:w-24" style={{ background: line }} />
     </div>
   )
 }
@@ -986,6 +998,8 @@ export function Details() {
                 <div className="grid grid-cols-1 gap-5 sm:gap-6">
                   {card.groups.map((group, gi) => (
                     <div key={`${group.label}-${gi}`} className="contents">
+                      {/* a soft divider sets each group (e.g. Ladies / Gentlemen) apart */}
+                      {gi > 0 && <AttireGroupDivider />}
                       <AttirePaletteGroup
                         label={group.label}
                         colors={group.colors.length ? group.colors : undefined}

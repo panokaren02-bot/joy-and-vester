@@ -9,9 +9,9 @@ import { BLANK_PLACE, type AccBlock, type AccPlace } from "@/lib/accommodation-c
 /** Editor for one Accommodation chapter: text, photo, highlighted box and places. */
 
 export const inputClass =
-  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#B07E5E]"
 export const labelClass = "mb-0.5 block text-[11px] font-semibold text-[#4B5563]"
-export const iconBtn = "flex h-7 w-7 items-center justify-center rounded-md text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#6B4423] disabled:opacity-30"
+export const iconBtn = "flex h-7 w-7 items-center justify-center rounded-md text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#7A4A3C] disabled:opacity-30"
 
 export function Text({ label, value, onChange, placeholder, long }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; long?: boolean }) {
   return (
@@ -123,9 +123,9 @@ export function BlockFields({ block, onChange }: { block: AccBlock; onChange: (b
       </div>
 
       {/* Highlighted box */}
-      <div className={cn("rounded-lg border p-2.5", h.show ? "border-[#EADCCB] bg-[#FFFCF8]" : "border-dashed border-[#E5E7EB]")}>
+      <div className={cn("rounded-lg border p-2.5", h.show ? "border-[#EED5CF] bg-[#FFFAF7]" : "border-dashed border-[#E5E7EB]")}>
         <div className="flex items-center gap-2">
-          <span className="flex-1 text-xs font-semibold text-[#6B4423]">
+          <span className="flex-1 text-xs font-semibold text-[#7A4A3C]">
             Highlighted box <span className="font-normal text-[#9CA3AF]">— an address, a must-do, the venue…</span>
           </span>
           <EyeToggle size="md" visible={h.show} onToggle={() => setH({ show: !h.show })} />
@@ -144,9 +144,9 @@ export function BlockFields({ block, onChange }: { block: AccBlock; onChange: (b
       </div>
 
       {/* Places */}
-      <div className="rounded-lg border border-[#EADCCB] bg-[#FFFCF8] p-2.5">
+      <div className="rounded-lg border border-[#EED5CF] bg-[#FFFAF7] p-2.5">
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <span className="flex-1 text-xs font-semibold text-[#6B4423]">
+          <span className="flex-1 text-xs font-semibold text-[#7A4A3C]">
             Places ({block.places.filter((p) => !p.hidden).length} shown) <span className="font-normal text-[#9CA3AF]">— hotels, restaurants, car rentals…</span>
           </span>
           <div className="inline-flex rounded-md border border-[#E5E7EB] bg-white p-0.5">
@@ -155,7 +155,7 @@ export function BlockFields({ block, onChange }: { block: AccBlock; onChange: (b
                 key={id}
                 type="button"
                 onClick={() => set({ placesLayout: id })}
-                className={cn("inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold", block.placesLayout === id ? "bg-[#A67C52] text-white" : "text-[#6B7280] hover:bg-[#F3F4F6]")}
+                className={cn("inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold", block.placesLayout === id ? "bg-[#B07E5E] text-white" : "text-[#6B7280] hover:bg-[#F3F4F6]")}
               >
                 <Icon className="h-3 w-3" /> {label}
               </button>
@@ -186,12 +186,12 @@ export function BlockFields({ block, onChange }: { block: AccBlock; onChange: (b
             setPlaces([...block.places, { ...BLANK_PLACE, category: block.places[block.places.length - 1]?.category ?? "" }])
             setOpenPlace(block.places.length)
           }}
-          className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#A67C52] hover:border-[#A67C52] hover:bg-white"
+          className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#B07E5E] hover:border-[#B07E5E] hover:bg-white"
         >
           <Plus className="h-3.5 w-3.5" /> Add place
         </button>
         {block.places.length > 0 && (
-          <div className="mt-3 grid gap-2.5 border-t border-[#F3E8DC] pt-3 sm:grid-cols-2">
+          <div className="mt-3 grid gap-2.5 border-t border-[#F5E4DF] pt-3 sm:grid-cols-2">
             <Text label="Text before the places" value={block.placesIntro} onChange={(v) => set({ placesIntro: v })} long />
             <Text label="Text after the places" value={block.placesOutro} onChange={(v) => set({ placesOutro: v })} long />
           </div>

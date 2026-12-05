@@ -22,7 +22,7 @@ const COLOR_FIELDS: { key: keyof ThemeColors; label: string; hint: string }[] = 
 
 function ColorRow({ label, hint, value, onChange }: { label: string; hint: string; value: string; onChange: (v: string) => void }) {
   return (
-    <label className="flex items-center gap-3 rounded-lg border border-[#F3F4F6] bg-white p-2 transition-colors hover:border-[#EADCCB]">
+    <label className="flex items-center gap-3 rounded-lg border border-[#F3F4F6] bg-white p-2 transition-colors hover:border-[#EED5CF]">
       <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-black/10 shadow-inner" style={{ background: value }}>
         <input type="color" value={value} onChange={(e) => onChange(e.target.value.toUpperCase())} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
       </span>
@@ -33,7 +33,7 @@ function ColorRow({ label, hint, value, onChange }: { label: string; hint: strin
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-[5.5rem] shrink-0 rounded-md border border-[#E5E7EB] px-2 py-1 font-mono text-xs uppercase text-[#4B5563] focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+        className="w-[5.5rem] shrink-0 rounded-md border border-[#E5E7EB] px-2 py-1 font-mono text-xs uppercase text-[#4B5563] focus:outline-none focus:ring-2 focus:ring-[#B07E5E]"
         aria-label={`${label} hex colour`}
       />
     </label>
@@ -63,16 +63,16 @@ function Slider({
         {label}
         <span className="font-normal tabular-nums text-[#9CA3AF]">{format(value)}</span>
       </span>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[#A67C52]" />
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[#B07E5E]" />
     </label>
   )
 }
 
 function Panel({ icon: Icon, title, info, children }: { icon: typeof Palette; title: string; info: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-[#EADCCB] bg-[#FFFCF8] p-3 sm:p-4">
-      <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#6B4423]">
-        <Icon className="h-4 w-4 text-[#A67C52]" /> {title}
+    <section className="rounded-xl border border-[#EED5CF] bg-[#FFFAF7] p-3 sm:p-4">
+      <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#7A4A3C]">
+        <Icon className="h-4 w-4 text-[#B07E5E]" /> {title}
         <InfoTip path={info} />
       </h4>
       {children}
@@ -147,7 +147,7 @@ export function ThemeEditor({ value, onChange }: { value: unknown; onChange: (v:
                   onClick={() => set({ preset: p.id, colors: p.colors, silk: { ...theme.silk, color: p.silk } })}
                   className={cn(
                     "relative overflow-hidden rounded-lg border bg-white p-2 text-left transition-all hover:-translate-y-0.5 hover:shadow-md",
-                    active ? "border-[#A67C52] ring-2 ring-[#A67C52]/30" : "border-[#E5E7EB]",
+                    active ? "border-[#B07E5E] ring-2 ring-[#B07E5E]/30" : "border-[#E5E7EB]",
                   )}
                 >
                   <span className="flex h-8 overflow-hidden rounded-md">
@@ -157,7 +157,7 @@ export function ThemeEditor({ value, onChange }: { value: unknown; onChange: (v:
                   </span>
                   <span className="mt-1.5 block truncate text-xs font-medium text-[#374151]">{p.label}</span>
                   {active && (
-                    <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#A67C52] text-white">
+                    <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#B07E5E] text-white">
                       <Check className="h-3 w-3" />
                     </span>
                   )}
@@ -190,7 +190,7 @@ export function ThemeEditor({ value, onChange }: { value: unknown; onChange: (v:
                     onClick={() => setSilk({ enabled: on as boolean })}
                     className={cn(
                       "rounded-md px-3 py-1.5 text-xs font-semibold",
-                      theme.silk.enabled === on ? "bg-[#A67C52] text-white" : "text-[#6B7280] hover:text-[#6B4423]",
+                      theme.silk.enabled === on ? "bg-[#B07E5E] text-white" : "text-[#6B7280] hover:text-[#7A4A3C]",
                     )}
                   >
                     {label as string}
@@ -219,7 +219,7 @@ export function ThemeEditor({ value, onChange }: { value: unknown; onChange: (v:
                 onClick={() => set({ textSize: t.id })}
                 className={cn(
                   "rounded-lg border bg-white px-2 py-2.5 text-center transition-colors",
-                  theme.textSize === t.id ? "border-[#A67C52] bg-[#FFF8F0] text-[#6B4423] ring-2 ring-[#A67C52]/25" : "border-[#E5E7EB] text-[#4B5563] hover:border-[#EADCCB]",
+                  theme.textSize === t.id ? "border-[#B07E5E] bg-[#FDF3EF] text-[#7A4A3C] ring-2 ring-[#B07E5E]/25" : "border-[#E5E7EB] text-[#4B5563] hover:border-[#EED5CF]",
                 )}
               >
                 <span className="block font-serif leading-none" style={{ fontSize: `${t.scale * 1.4}rem` }}>Aa</span>
@@ -247,7 +247,7 @@ export function ThemeEditor({ value, onChange }: { value: unknown; onChange: (v:
                 key={id}
                 type="button"
                 onClick={() => setDevice(id)}
-                className={cn("rounded-md p-1.5", device === id ? "bg-[#A67C52] text-white" : "text-[#6B7280] hover:text-[#6B4423]")}
+                className={cn("rounded-md p-1.5", device === id ? "bg-[#B07E5E] text-white" : "text-[#6B7280] hover:text-[#7A4A3C]")}
                 aria-label={`${id} preview`}
                 aria-pressed={device === id}
               >

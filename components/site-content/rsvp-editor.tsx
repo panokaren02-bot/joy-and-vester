@@ -34,9 +34,9 @@ export function RsvpEditor({ values, onChange }: { values: Record<string, Json>;
   return (
     <div className="space-y-2">
       {/* Mode */}
-      <section className="rounded-lg border border-[#EADCCB] bg-[#FFFCF8] p-3">
-        <h4 className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-[#6B4423]">
-          <ClipboardList className="h-4 w-4 text-[#A67C52]" /> How guests RSVP <InfoTip path="rsvp.mode" />
+      <section className="rounded-lg border border-[#EED5CF] bg-[#FFFAF7] p-3">
+        <h4 className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-[#7A4A3C]">
+          <ClipboardList className="h-4 w-4 text-[#B07E5E]" /> How guests RSVP <InfoTip path="rsvp.mode" />
         </h4>
         <div className="grid gap-2 sm:grid-cols-2">
           {MODES.map((m) => {
@@ -50,10 +50,10 @@ export function RsvpEditor({ values, onChange }: { values: Record<string, Json>;
                 aria-pressed={active}
                 className={cn(
                   "flex items-start gap-2.5 rounded-lg border bg-white p-2.5 text-left transition-all hover:shadow-md",
-                  active ? "border-[#A67C52] ring-2 ring-[#A67C52]/25" : "border-[#E5E7EB]",
+                  active ? "border-[#B07E5E] ring-2 ring-[#B07E5E]/25" : "border-[#E5E7EB]",
                 )}
               >
-                <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", active ? "bg-[#A67C52] text-white" : "bg-[#F3F4F6] text-[#6B7280]")}>
+                <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", active ? "bg-[#B07E5E] text-white" : "bg-[#F3F4F6] text-[#6B7280]")}>
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">
@@ -66,17 +66,17 @@ export function RsvpEditor({ values, onChange }: { values: Record<string, Json>;
         </div>
 
         {t.mode === "open" ? (
-          <div className="mt-2 flex flex-wrap items-center gap-3 rounded-lg bg-white px-3 py-2 ring-1 ring-[#F3E8DC]">
+          <div className="mt-2 flex flex-wrap items-center gap-3 rounded-lg bg-white px-3 py-2 ring-1 ring-[#F5E4DF]">
             <span className="flex-1 text-xs text-[#4B5563]">
               <span className="font-semibold">Most people per RSVP</span>
               <span className="block text-[11px] text-[#9CA3AF]">The guest plus anyone they bring</span>
             </span>
             <span className="inline-flex items-center rounded-lg border border-[#E5E7EB]">
-              <button type="button" onClick={() => save({ openMaxGuests: Math.max(1, t.openMaxGuests - 1) })} className="p-2 text-[#6B7280] hover:text-[#6B4423]" aria-label="Fewer">
+              <button type="button" onClick={() => save({ openMaxGuests: Math.max(1, t.openMaxGuests - 1) })} className="p-2 text-[#6B7280] hover:text-[#7A4A3C]" aria-label="Fewer">
                 <Minus className="h-3.5 w-3.5" />
               </button>
               <span className="w-8 text-center text-sm font-semibold tabular-nums text-[#374151]">{t.openMaxGuests}</span>
-              <button type="button" onClick={() => save({ openMaxGuests: Math.min(20, t.openMaxGuests + 1) })} className="p-2 text-[#6B7280] hover:text-[#6B4423]" aria-label="More">
+              <button type="button" onClick={() => save({ openMaxGuests: Math.min(20, t.openMaxGuests + 1) })} className="p-2 text-[#6B7280] hover:text-[#7A4A3C]" aria-label="More">
                 <Plus className="h-3.5 w-3.5" />
               </button>
             </span>

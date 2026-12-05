@@ -19,9 +19,9 @@ import {
 /** Playlist tab: choose Spotify or a list of YouTube songs, and edit the texts. */
 
 const inputClass =
-  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#B07E5E]"
 const labelClass = "mb-0.5 block text-[11px] font-semibold text-[#4B5563]"
-const iconBtn = "flex h-7 w-7 items-center justify-center rounded-md text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#6B4423] disabled:opacity-30"
+const iconBtn = "flex h-7 w-7 items-center justify-center rounded-md text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#7A4A3C] disabled:opacity-30"
 
 function Text({ label, value, onChange, placeholder, error }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; error?: string }) {
   return (
@@ -131,10 +131,10 @@ export function PlaylistEditor({ value, onChange }: { value: Json; onChange: (v:
             onClick={() => save({ source: id })}
             className={cn(
               "flex items-center gap-3 rounded-lg border p-3 text-left transition-colors",
-              p.source === id ? "border-[#A67C52] bg-[#FFF8F0] ring-1 ring-[#A67C52]" : "border-[#E5E7EB] bg-white hover:bg-[#FFFCF8]",
+              p.source === id ? "border-[#B07E5E] bg-[#FDF3EF] ring-1 ring-[#B07E5E]" : "border-[#E5E7EB] bg-white hover:bg-[#FFFAF7]",
             )}
           >
-            <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full", p.source === id ? "bg-[#A67C52] text-white" : "bg-[#F3F4F6] text-[#6B7280]")}>
+            <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full", p.source === id ? "bg-[#B07E5E] text-white" : "bg-[#F3F4F6] text-[#6B7280]")}>
               <Icon className="h-4 w-4" />
             </span>
             <span className="min-w-0">
@@ -194,11 +194,11 @@ export function PlaylistEditor({ value, onChange }: { value: Json; onChange: (v:
               setSongs([...p.songs, { ...BLANK_SONG }])
               setOpen(p.songs.length)
             }}
-            className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#A67C52] hover:border-[#A67C52] hover:bg-[#FFF8F0]"
+            className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#B07E5E] hover:border-[#B07E5E] hover:bg-[#FDF3EF]"
           >
             <Plus className="h-3.5 w-3.5" /> Add song
           </button>
-          <div className="mt-3 border-t border-[#F3E8DC] pt-3">
+          <div className="mt-3 border-t border-[#F5E4DF] pt-3">
             <Text
               label="Full YouTube playlist link (optional)"
               value={p.youtubePlaylistUrl}

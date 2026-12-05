@@ -34,7 +34,7 @@ function EventCard({ e, index, count, open, onOpen, onChange, onMove, onRemove }
     <div className={cn("rounded-lg border bg-white", e.hidden ? "border-dashed border-[#D1D5DB] opacity-60" : "border-[#E5E7EB]")}>
       <div className="flex items-center gap-1.5 px-2 py-1.5">
         <button type="button" onClick={onOpen} className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFF3E6] text-[#8B6542]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FCEDE8] text-[#9C6B5A]">
             <EventIcon e={e} />
           </span>
           <span className="min-w-0 flex-1">
@@ -71,8 +71,8 @@ function EventCard({ e, index, count, open, onOpen, onChange, onMove, onRemove }
                     title={label}
                     onClick={() => set({ icon: key, iconImage: "" })}
                     className={cn(
-                      "flex flex-col items-center gap-0.5 rounded-md border px-1 py-1.5 text-[#6B4423]",
-                      active ? "border-[#A67C52] bg-[#FFF8F0] ring-1 ring-[#A67C52]" : "border-[#E5E7EB] hover:border-[#D6BFA4]",
+                      "flex flex-col items-center gap-0.5 rounded-md border px-1 py-1.5 text-[#7A4A3C]",
+                      active ? "border-[#B07E5E] bg-[#FDF3EF] ring-1 ring-[#B07E5E]" : "border-[#E5E7EB] hover:border-[#DDB9AF]",
                     )}
                   >
                     <Icon className="h-6 w-6" />
@@ -86,7 +86,7 @@ function EventCard({ e, index, count, open, onOpen, onChange, onMove, onRemove }
             <span className={labelClass}>Or upload your own icon (PNG with a transparent background — shown in white)</span>
             <AssetField value={e.iconImage} onChange={(iconImage) => set({ iconImage })} kind="image" prefer="decorations" />
             {e.iconImage && (
-              <button type="button" onClick={() => set({ iconImage: "" })} className="mt-1 text-[11px] font-semibold text-[#A67C52] hover:underline">
+              <button type="button" onClick={() => set({ iconImage: "" })} className="mt-1 text-[11px] font-semibold text-[#B07E5E] hover:underline">
                 Use the built-in icon instead
               </button>
             )}
@@ -140,7 +140,7 @@ export function TimelineEditor({ value, onChange }: { value: Json; onChange: (v:
             setEvents([...c.events, { ...BLANK_EVENT }])
             setOpen(c.events.length)
           }}
-          className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#A67C52] hover:border-[#A67C52] hover:bg-[#FFF8F0]"
+          className="mt-2 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#B07E5E] hover:border-[#B07E5E] hover:bg-[#FDF3EF]"
         >
           <Plus className="h-3.5 w-3.5" /> Add moment
         </button>

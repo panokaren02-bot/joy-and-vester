@@ -19,7 +19,7 @@ import { InviteParticles } from '@/components/loader/InviteParticles';
 import { TitleArt } from '@/components/title-art';
 import { SceneBackdrop } from '@/components/scene-backdrop';
 import { EnvelopeFront, FlapInner, FlapOuter, StampedMonogram, WaxSeal, envPalette } from '@/components/loader/envelope-art';
-import { envelopeCssVars, normalizeEnvelope, safeColor, SPEED_FACTOR } from '@/lib/intro-content';
+import { colorVars, envelopeCssVars, normalizeEnvelope, safeColor, SPEED_FACTOR } from '@/lib/intro-content';
 import './envelope-invite.css';
 
 interface HeroProps {
@@ -96,7 +96,7 @@ export const Hero: React.FC<HeroProps> = ({
   const c = useMemo(() => normalizeEnvelope(siteConfig.envelope), [siteConfig.envelope]);
   const speed = SPEED_FACTOR[c.speed];
   const realistic = c.look === 'realistic';
-  const palette = useMemo(() => envPalette(safeColor(c.envelopeColor, '#E76A32')), [c.envelopeColor]);
+  const palette = useMemo(() => envPalette(safeColor(c.envelopeColor, '#DDA59E')), [c.envelopeColor]);
   const shownPhotos = c.photos.layout === 'none' ? [] : c.photos.images.slice(0, c.photos.layout === 'two' ? 2 : 3);
   // what is actually shown (e.g. "three" with only 2 photos uploaded behaves like "two")
   const photoLayout: 'three' | 'two' | 'none' = shownPhotos.length >= 3 ? 'three' : shownPhotos.length === 2 ? 'two' : 'none';
@@ -544,8 +544,13 @@ export const Hero: React.FC<HeroProps> = ({
         transformOrigin: '50% 38%',
         ...(isExiting && iris && !reduceMotion ? { WebkitMaskImage: irisMask, maskImage: irisMask } : {}),
         ...(envelopeCssVars(c, siteConfig.couple.monogram) as CSSProperties),
-        ['--env-seal-monogram' as string]: safeColor(c.seal.monogramColor, '#5B1F2E'),
+        ['--env-seal-monogram' as string]: safeColor(c.seal.monogramColor, '#7A4E2C'),
         ['--env-seal-monogram-image' as string]: `url("${siteConfig.couple.monogram.replace(/"/g, '%22')}")`,
+        ...(colorVars({
+          '--env-copy-ink': c.colors.text,
+          '--env-btn-bg': c.colors.button,
+          '--env-btn-ink': c.colors.buttonText,
+        }) as CSSProperties),
       }}
     >
       {/* Background: marquee photos, plain colours or a slideshow (dashboard → Envelope) */}
@@ -655,6 +660,12 @@ export const Hero: React.FC<HeroProps> = ({
                   <motion.div
                     ref={letterRef}
                     className="env-invite-letter"
+                    style={colorVars({
+                      '--env-ui-brand': c.letter.colors.accent,
+                      '--env-text': c.letter.colors.label,
+                      '--env-shadow': c.letter.colors.label,
+                      '--env-text-soft': c.letter.colors.text,
+                    }) as CSSProperties}
                     variants={letterVariants}
                     initial="hidden"
                     animate={isExiting ? 'exitPortal' : letterState}
@@ -788,7 +799,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Wax seal — centered on flap junction */}
             <div
-              className="env-invite-seal-wrap"
+              className={`env-invite-seal-wrap${c.seal.style === 'image' && c.seal.image ? ' env-invite-seal-wrap--image' : ''}`}
               style={{
                 display: sealGone && phase !== 'seal-break' ? 'none' : undefined,
               }}
@@ -884,9 +895,11 @@ export const Hero: React.FC<HeroProps> = ({
             </motion.p>
           )}
 
+          {/* moves with the envelope, so it always sits just below it */}
+          {c.hint && <p className="env-invite-hint">{c.hint}</p>}
+
           </motion.div>
 
-          {c.hint && <p className="env-invite-hint">{c.hint}</p>}
         </div>
       </div>
 

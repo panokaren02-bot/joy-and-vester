@@ -5,26 +5,26 @@
   "modVersion": "0.1.1",
   "mode": "notify",
   "guard": true,
-  "calls": 5,
+  "calls": 97,
   "blocked": 0,
-  "startedAt": 1796308979535,
-  "startedMs": 1796308979535,
-  "updatedAt": 1796309081916,
-  "updatedMs": 1796309081916,
-  "summary": "Project Anatole · notify · 0 open alerts · 0 blocked · baseline mature",
+  "startedAt": 1796462786364,
+  "startedMs": 1796462786364,
+  "updatedAt": 1796468832531,
+  "updatedMs": 1796468832531,
+  "summary": "Project Anatole · notify · 3 open alerts · 0 blocked · baseline mature",
   "alerts": {
-    "open": 0,
+    "open": 3,
     "critical": 0,
-    "high": 0,
+    "high": 3,
     "medium": 0,
     "low": 0,
-    "total": 0
+    "total": 3
   },
   "baseline": {
     "state": "mature",
     "maturity": 100,
-    "events": 813,
-    "sessions": 6,
+    "events": 916,
+    "sessions": 8,
     "firstSeenAt": 1796114990964
   },
   "rules": {

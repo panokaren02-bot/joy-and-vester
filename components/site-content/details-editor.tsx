@@ -42,20 +42,20 @@ export function Panel({
     <details
       name="content-panel"
       open={defaultOpen}
-      className={cn("group rounded-lg border bg-[#FFFCF8] open:shadow-sm", hidden ? "border-dashed border-[#D1D5DB]" : "border-[#EADCCB]")}
+      className={cn("group rounded-lg border bg-[#FFFAF7] open:shadow-sm", hidden ? "border-dashed border-[#D1D5DB]" : "border-[#EED5CF]")}
     >
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2">
-        <Icon className="h-3.5 w-3.5 shrink-0 text-[#A67C52]" />
-        <span className={cn("flex min-w-0 flex-1 items-center gap-1.5 text-[13px] font-semibold text-[#6B4423]", hidden && "opacity-60")}>
+        <Icon className="h-3.5 w-3.5 shrink-0 text-[#B07E5E]" />
+        <span className={cn("flex min-w-0 flex-1 items-center gap-1.5 text-[13px] font-semibold text-[#7A4A3C]", hidden && "opacity-60")}>
           <span className="truncate">{title}</span>
           <InfoTip path={info} />
           {hidden && <span className="shrink-0 rounded-full bg-[#F3F4F6] px-1.5 py-0.5 text-[10px] font-semibold text-[#6B7280]">Hidden</span>}
           {hint && <span className="hidden truncate text-[11px] font-normal text-[#9CA3AF] md:inline">{hint}</span>}
         </span>
         {onToggleVisible && <EyeToggle visible={!hidden} onToggle={onToggleVisible} />}
-        <ChevronDown className="h-4 w-4 shrink-0 text-[#A67C52] transition-transform group-open:rotate-180" />
+        <ChevronDown className="h-4 w-4 shrink-0 text-[#B07E5E] transition-transform group-open:rotate-180" />
       </summary>
-      <div className="border-t border-[#F3E8DC] p-3">{children}</div>
+      <div className="border-t border-[#F5E4DF] p-3">{children}</div>
     </details>
   )
 }
@@ -67,15 +67,15 @@ function LayoutSketch({ id }: { id: DetailsLayout }) {
   )
   return (
     <span className="flex w-full flex-col gap-1">
-      {id === "combined" && card("Ceremony + Reception", "bg-[#A67C52]")}
+      {id === "combined" && card("Ceremony + Reception", "bg-[#B07E5E]")}
       {id === "both" && (
         <>
-          {card("Ceremony", "bg-[#A67C52]")}
-          {card("Reception", "bg-[#C9A983]")}
+          {card("Ceremony", "bg-[#B07E5E]")}
+          {card("Reception", "bg-[#CFA597]")}
         </>
       )}
-      {id === "ceremony" && card("Ceremony", "bg-[#A67C52]")}
-      {id === "reception" && card("Reception", "bg-[#C9A983]")}
+      {id === "ceremony" && card("Ceremony", "bg-[#B07E5E]")}
+      {id === "reception" && card("Reception", "bg-[#CFA597]")}
     </span>
   )
 }
@@ -128,9 +128,9 @@ export function DetailsEditor({ values, onChange }: { values: Values; onChange: 
   return (
     <div className="space-y-2">
       {/* Layout */}
-      <section className="rounded-xl border border-[#EADCCB] bg-[#FFFCF8] p-3 sm:p-4">
-        <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#6B4423]">
-          <LayoutTemplate className="h-4 w-4 text-[#A67C52]" /> What to show
+      <section className="rounded-xl border border-[#EED5CF] bg-[#FFFAF7] p-3 sm:p-4">
+        <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#7A4A3C]">
+          <LayoutTemplate className="h-4 w-4 text-[#B07E5E]" /> What to show
           <InfoTip path="detailsSection.layout" />
         </h4>
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
@@ -144,7 +144,7 @@ export function DetailsEditor({ values, onChange }: { values: Values; onChange: 
                 aria-pressed={active}
                 className={cn(
                   "flex flex-col gap-2 rounded-lg border bg-white p-2.5 text-left transition-all hover:-translate-y-0.5 hover:shadow-md",
-                  active ? "border-[#A67C52] ring-2 ring-[#A67C52]/25" : "border-[#E5E7EB]",
+                  active ? "border-[#B07E5E] ring-2 ring-[#B07E5E]/25" : "border-[#E5E7EB]",
                 )}
               >
                 <LayoutSketch id={l.id} />

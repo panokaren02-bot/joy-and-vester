@@ -406,7 +406,7 @@ export function EntourageSponsors({
   }, [])
 
   const iconBtn =
-    "flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] text-[#6B7280] hover:text-[#6B4423] active:bg-[#F9FAFB]"
+    "flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] text-[#6B7280] hover:text-[#7A4A3C] active:bg-[#F9FAFB]"
   const iconBtnDanger =
     "flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-red-200 text-red-600 active:bg-red-50"
   const isEntourageTab = activeSubTab === "entourage"
@@ -461,12 +461,12 @@ export function EntourageSponsors({
                 setSearchQuery("")
               }}
               className={`flex h-9 items-center justify-center gap-1.5 rounded-md text-xs font-semibold transition-colors sm:text-sm ${
-                active ? "bg-[#FFF8F0] text-[#6B4423] shadow-sm ring-1 ring-[#F3E5CF]" : "text-[#6B7280]"
+                active ? "bg-[#FDF3EF] text-[#7A4A3C] shadow-sm ring-1 ring-[#F4E0D8]" : "text-[#6B7280]"
               }`}
             >
               <t.Icon className="h-4 w-4" />
               {t.label}
-              <span className={`rounded-full px-1.5 text-[10px] ${active ? "bg-[#A67C52] text-white" : "bg-[#F3F4F6] text-[#6B7280]"}`}>
+              <span className={`rounded-full px-1.5 text-[10px] ${active ? "bg-[#B07E5E] text-white" : "bg-[#F3F4F6] text-[#6B7280]"}`}>
                 {t.count}
               </span>
             </button>
@@ -483,12 +483,12 @@ export function EntourageSponsors({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={isEntourageTab ? "Search name or role..." : "Search sponsor..."}
-            className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-3 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#A67C52]"
+            className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-3 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#B07E5E]"
           />
         </div>
         <button
           onClick={() => (isEntourageTab ? openAddEntourage() : openAddSponsor())}
-          className="flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#8B6F47] to-[#6B5335] px-3 text-xs font-semibold text-white shadow-sm sm:px-4 sm:text-sm"
+          className="flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#A0785E] to-[#6E4E46] px-3 text-xs font-semibold text-white shadow-sm sm:px-4 sm:text-sm"
         >
           <Plus className="h-4 w-4" />
           <span>Add</span>
@@ -513,13 +513,13 @@ export function EntourageSponsors({
             {entourageGroups.map((group) => (
               <section key={group.category} className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm">
                 <header className="flex items-center justify-between gap-2 border-b border-[#F3F4F6] bg-[#FFFBF6] px-3 py-1.5">
-                  <h3 className="truncate text-[11px] font-semibold uppercase tracking-wide text-[#8B6F47] sm:text-xs">
+                  <h3 className="truncate text-[11px] font-semibold uppercase tracking-wide text-[#A0785E] sm:text-xs">
                     {group.category} <span className="font-normal text-[#9CA3AF]">· {group.members.length}</span>
                   </h3>
                   <button
                     type="button"
                     onClick={() => openAddEntourage(group.category === "Other" ? "" : group.category)}
-                    className="flex h-6 items-center gap-0.5 rounded px-1.5 text-[11px] font-medium text-[#A67C52] hover:bg-[#FFF8F0]"
+                    className="flex h-6 items-center gap-0.5 rounded px-1.5 text-[11px] font-medium text-[#B07E5E] hover:bg-[#FDF3EF]"
                     aria-label={`Add to ${group.category}`}
                   >
                     <Plus className="h-3 w-3" /> Add
@@ -564,7 +564,7 @@ export function EntourageSponsors({
           </div>
         ) : (
           <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-sm">
-            <div className="hidden grid-cols-[2rem_1fr_1fr_4.5rem] gap-2 border-b border-[#F3F4F6] bg-[#FFFBF6] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#8B6F47] sm:grid">
+            <div className="hidden grid-cols-[2rem_1fr_1fr_4.5rem] gap-2 border-b border-[#F3F4F6] bg-[#FFFBF6] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#A0785E] sm:grid">
               <span>#</span>
               <span>Ninong</span>
               <span>Ninang</span>
@@ -573,7 +573,7 @@ export function EntourageSponsors({
             <ul className="divide-y divide-[#F3F4F6]">
               {filteredSponsors.map((sponsor, index) => (
                 <li key={index} className="flex items-center gap-2 px-3 py-2 sm:grid sm:grid-cols-[2rem_1fr_1fr_4.5rem]">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF8F0] text-[10px] font-semibold text-[#8B6F47]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FDF3EF] text-[10px] font-semibold text-[#A0785E]">
                     {index + 1}
                   </span>
                   <div className="min-w-0 flex-1 sm:contents">
@@ -693,7 +693,7 @@ export function EntourageSponsors({
                       type="button"
                       onClick={() => setEntourageFormData({ ...entourageFormData, RoleCategory: c })}
                       className={`h-7 shrink-0 whitespace-nowrap rounded-full border px-2.5 text-[11px] font-medium transition-colors ${
-                        active ? "border-[#A67C52] bg-[#A67C52] text-white" : "border-[#E5E7EB] bg-white text-[#6B7280]"
+                        active ? "border-[#B07E5E] bg-[#B07E5E] text-white" : "border-[#E5E7EB] bg-white text-[#6B7280]"
                       }`}
                     >
                       {c}
@@ -865,7 +865,7 @@ export function EntourageSponsors({
       {isProcessing && !(showEntourageModal || editingEntourage || showSponsorModal || editingSponsor || pendingEntourageDelete || pendingSponsorDelete) && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-6">
           <div className="flex items-center gap-3 rounded-xl bg-white px-5 py-4 shadow-2xl">
-            <div className="h-6 w-6 animate-spin rounded-full border-[3px] border-[#E5E7EB] border-t-[#8B6F47]" />
+            <div className="h-6 w-6 animate-spin rounded-full border-[3px] border-[#E5E7EB] border-t-[#A0785E]" />
             <p className="text-sm font-semibold text-[#111827]">{processingAction}...</p>
           </div>
         </div>

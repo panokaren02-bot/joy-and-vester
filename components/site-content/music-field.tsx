@@ -40,7 +40,7 @@ function YouTubeInput({ value, onChange }: { value: string; onChange: (v: string
   return (
     <div className="space-y-2">
       <input
-        className="block w-full min-w-0 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+        className="block w-full min-w-0 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#B07E5E]"
         type="url"
         value={value}
         onChange={(e) => onChange(e.target.value.trim())}
@@ -123,7 +123,7 @@ export function MusicSourceField({
             onClick={() => switchTo(id)}
             className={cn(
               "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors",
-              mode === id ? "bg-white text-[#6B4423] shadow-sm" : "text-[#6B7280] hover:text-[#6B4423]",
+              mode === id ? "bg-white text-[#7A4A3C] shadow-sm" : "text-[#6B7280] hover:text-[#7A4A3C]",
             )}
           >
             <Icon className={cn("h-3.5 w-3.5", id === "youtube" && mode === id && "text-red-600")} /> {label}

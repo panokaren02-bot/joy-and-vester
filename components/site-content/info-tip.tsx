@@ -43,10 +43,10 @@ export function InfoTip({ path, className }: { path: string; className?: string 
         className={cn(
           "flex h-4 w-4 items-center justify-center rounded-full border text-[10px] font-bold italic leading-none transition-colors",
           open
-            ? "border-[#A67C52] bg-[#A67C52] text-white"
+            ? "border-[#B07E5E] bg-[#B07E5E] text-white"
             : hidden
-              ? "border-[#D1D5DB] text-[#9CA3AF] hover:border-[#A67C52] hover:text-[#A67C52]"
-              : "border-[#C9A983] text-[#A67C52] hover:bg-[#FFF8F0]",
+              ? "border-[#D1D5DB] text-[#9CA3AF] hover:border-[#B07E5E] hover:text-[#B07E5E]"
+              : "border-[#CFA597] text-[#B07E5E] hover:bg-[#FDF3EF]",
         )}
       >
         i
@@ -63,7 +63,7 @@ export function InfoTip({ path, className }: { path: string; className?: string 
         >
           <span className="mb-1.5 flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-xs font-semibold text-[#374151]">
-              {hidden ? <Info className="h-3.5 w-3.5 text-[#9CA3AF]" /> : <MapPin className="h-3.5 w-3.5 text-[#A67C52]" />}
+              {hidden ? <Info className="h-3.5 w-3.5 text-[#9CA3AF]" /> : <MapPin className="h-3.5 w-3.5 text-[#B07E5E]" />}
               {hidden ? "Not on the page" : "Appears in"}
             </span>
             <button type="button" onClick={() => setOpen(false)} className="rounded p-0.5 text-[#9CA3AF] hover:text-[#6B7280]" aria-label="Close">
@@ -73,7 +73,7 @@ export function InfoTip({ path, className }: { path: string; className?: string 
           {!hidden && (
             <span className="flex flex-wrap gap-1">
               {usage.places.map((p) => (
-                <span key={p} className="rounded-full bg-[#FFF8F0] px-2 py-0.5 text-[11px] font-medium text-[#6B4423] ring-1 ring-[#EADCCB]">
+                <span key={p} className="rounded-full bg-[#FDF3EF] px-2 py-0.5 text-[11px] font-medium text-[#7A4A3C] ring-1 ring-[#EED5CF]">
                   {p}
                 </span>
               ))}

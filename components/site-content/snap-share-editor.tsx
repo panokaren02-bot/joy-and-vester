@@ -17,7 +17,7 @@ const PLATFORMS = [
 
 function Switch({ label, hint, on, onChange }: { label: string; hint: string; on: boolean; onChange: (v: boolean) => void }) {
   return (
-    <div className="flex items-center gap-3 rounded-md bg-white px-2.5 py-2 ring-1 ring-[#F3E8DC]">
+    <div className="flex items-center gap-3 rounded-md bg-white px-2.5 py-2 ring-1 ring-[#F5E4DF]">
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-semibold text-[#374151]">{label}</span>
         <span className="block text-[11px] text-[#9CA3AF]">{hint}</span>
@@ -137,7 +137,7 @@ export function SnapShareEditor({ value, onChange }: { value: Json; onChange: (v
                     onClick={() => save({ invite: { ...c.invite, [key]: !on } })}
                     className={cn(
                       "rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
-                      on ? "border-[#A67C52] bg-[#FFF8F0] text-[#6B4423]" : "border-dashed border-[#D1D5DB] text-[#9CA3AF] line-through",
+                      on ? "border-[#B07E5E] bg-[#FDF3EF] text-[#7A4A3C]" : "border-dashed border-[#D1D5DB] text-[#9CA3AF] line-through",
                     )}
                   >
                     {label}

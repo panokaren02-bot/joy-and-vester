@@ -13,7 +13,7 @@ import "@/components/loader/envelope-invite.css"
 /** Small controls shared by the Loading Screen, Envelope and Hero tabs, plus the envelope preview. */
 
 export const inputClass =
-  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+  "block w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#B07E5E]"
 export const labelClass = "mb-0.5 block text-[11px] font-semibold text-[#4B5563]"
 
 export function Text({ label, value, onChange, placeholder, long }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; long?: boolean }) {
@@ -31,7 +31,7 @@ export function Text({ label, value, onChange, placeholder, long }: { label: str
 
 export function Toggle({ label, hint, on, onChange }: { label: string; hint?: string; on: boolean; onChange: (v: boolean) => void }) {
   return (
-    <div className="flex items-center gap-3 rounded-md bg-white px-2.5 py-2 ring-1 ring-[#F3E8DC]">
+    <div className="flex items-center gap-3 rounded-md bg-white px-2.5 py-2 ring-1 ring-[#F5E4DF]">
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-semibold text-[#374151]">{label}</span>
         {hint && <span className="block text-[11px] text-[#9CA3AF]">{hint}</span>}
@@ -69,9 +69,9 @@ export function Slider({ label, value, min, max, step = 1, unit = "", onChange }
   return (
     <label className="block">
       <span className={cn(labelClass, "flex justify-between")}>
-        {label} <span className="font-mono text-[#8B6542]">{value}{unit}</span>
+        {label} <span className="font-mono text-[#9C6B5A]">{value}{unit}</span>
       </span>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[#A67C52]" />
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[#B07E5E]" />
     </label>
   )
 }
@@ -89,7 +89,7 @@ export function Choice<T extends string>({ label, value, options, onChange }: { 
             onClick={() => onChange(v)}
             className={cn(
               "rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors",
-              value === v ? "border-[#A67C52] bg-[#A67C52] text-white" : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#FFF8F0]",
+              value === v ? "border-[#B07E5E] bg-[#B07E5E] text-white" : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#FDF3EF]",
             )}
           >
             {l}
@@ -102,8 +102,8 @@ export function Choice<T extends string>({ label, value, options, onChange }: { 
 
 export function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="space-y-2 rounded-lg border border-[#F3E8DC] bg-white/60 p-2.5">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-[#8B6542]">{title}</p>
+    <div className="space-y-2 rounded-lg border border-[#F5E4DF] bg-white/60 p-2.5">
+      <p className="text-[11px] font-bold uppercase tracking-wide text-[#9C6B5A]">{title}</p>
       {children}
     </div>
   )
@@ -119,7 +119,7 @@ const FONT_LABELS: Record<TitleFont, string> = {
 }
 
 /** Choose image or font for a title, with a live sample of the font. */
-export function TitleArtField({ label, value, onChange, sampleBg = "#FFFCF8", sampleColor = "#5B4636" }: {
+export function TitleArtField({ label, value, onChange, sampleBg = "#FFFAF7", sampleColor = "#5B4636" }: {
   label: string
   value: TitleArt
   onChange: (v: TitleArt) => void
@@ -141,11 +141,13 @@ export function TitleArtField({ label, value, onChange, sampleBg = "#FFFCF8", sa
             <span className={cn(labelClass, "flex items-center gap-1")}><ImageIcon className="h-3 w-3" /> Image (PNG with transparent background works best)</span>
             <AssetField value={value.image} onChange={(image) => set({ image })} kind="image" prefer="decorations" />
           </div>
-          <Toggle label="Colour it to match the theme" hint="Off = show the image's own colours" on={value.tint} onChange={(tint) => set({ tint })} />
+          <Toggle label="Colour the image" hint="Off = show the image's own colours" on={value.tint} onChange={(tint) => set({ tint })} />
+          {value.tint && <ColorField label="Image colour" value={value.color} onChange={(color) => set({ color })} allowEmpty />}
         </>
       ) : (
         <>
           <Text label="Text" value={value.text} onChange={(text) => set({ text })} placeholder="e.g. {groomNickname} & {brideNickname}" />
+          <ColorField label="Text colour" value={value.color} onChange={(color) => set({ color })} allowEmpty />
           <div>
             <span className={cn(labelClass, "flex items-center gap-1")}><Type className="h-3 w-3" /> Font</span>
             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
@@ -154,10 +156,10 @@ export function TitleArtField({ label, value, onChange, sampleBg = "#FFFCF8", sa
                   key={f}
                   type="button"
                   onClick={() => set({ font: f })}
-                  className={cn("rounded-md border px-2 py-1.5 text-left", value.font === f ? "border-[#A67C52] ring-1 ring-[#A67C52]" : "border-[#E5E7EB] hover:border-[#D6BFA4]")}
+                  className={cn("rounded-md border px-2 py-1.5 text-left", value.font === f ? "border-[#B07E5E] ring-1 ring-[#B07E5E]" : "border-[#E5E7EB] hover:border-[#DDB9AF]")}
                   style={{ background: sampleBg }}
                 >
-                  <span className={cn("block truncate text-lg", FONT_STYLE[f].className)} style={{ ...FONT_STYLE[f].style, color: sampleColor }}>
+                  <span className={cn("block truncate text-lg", FONT_STYLE[f].className)} style={{ ...FONT_STYLE[f].style, color: /^#[0-9a-f]{6}$/i.test(value.color) ? value.color : sampleColor }}>
                     {sampleText(value.text)}
                   </span>
                   <span className="block text-[10px] text-[#9CA3AF]">{FONT_LABELS[f]}</span>
@@ -208,7 +210,7 @@ export function ImageList({
         <button
           type="button"
           onClick={() => onChange([...value, ""])}
-          className="mt-1.5 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#A67C52] hover:border-[#A67C52] hover:bg-[#FFF8F0]"
+          className="mt-1.5 inline-flex items-center gap-1 rounded-lg border border-dashed border-[#D1D5DB] px-3 py-1.5 text-xs font-semibold text-[#B07E5E] hover:border-[#B07E5E] hover:bg-[#FDF3EF]"
         >
           <Plus className="h-3.5 w-3.5" /> Add photo
         </button>
@@ -258,7 +260,7 @@ export function EnvelopePreview({ c, monogram }: { c: EnvelopeContent; monogram:
   const vars = envelopeCssVars(c, monogram) as CSSProperties
   const liner: CSSProperties = { background: "var(--env-liner)", opacity: "var(--env-liner-opacity)" as unknown as number }
   return (
-    <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#EADCCB] p-3" style={{ ...vars, background: "#FBF6EE" }}>
+    <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#EED5CF] p-3" style={{ ...vars, background: "#FBF3EF" }}>
       {/* Closed */}
       <figure className="text-center">
         <div className="relative mx-auto aspect-[3/2] w-full max-w-[220px] rounded-[3px] shadow-lg" style={{ background: BODY_BG }}>
@@ -270,7 +272,7 @@ export function EnvelopePreview({ c, monogram }: { c: EnvelopeContent; monogram:
           <div className="absolute inset-x-0 top-0 h-[62%] shadow" style={{ background: FLAP_BG, clipPath: "polygon(0 0, 100% 0, 50% 100%)" }} />
           <Seal c={c} monogram={monogram} />
         </div>
-        <figcaption className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#8B6542]">Closed</figcaption>
+        <figcaption className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#9C6B5A]">Closed</figcaption>
       </figure>
 
       {/* Open */}
@@ -289,7 +291,7 @@ export function EnvelopePreview({ c, monogram }: { c: EnvelopeContent; monogram:
           {/* letter peeking out */}
           <div
             className="absolute left-1/2 top-[-22%] flex h-[78%] w-[58%] -translate-x-1/2 items-start justify-center rounded-sm pt-[6%] shadow"
-            style={{ background: "var(--env-paper, #FFF8EE)", backgroundColor: /^#[0-9a-f]{6}$/i.test(c.letter.paperColor) ? c.letter.paperColor : "#FFF8EE" }}
+            style={{ background: "var(--env-paper, #FDF4F0)", backgroundColor: /^#[0-9a-f]{6}$/i.test(c.letter.paperColor) ? c.letter.paperColor : "#FDF4F0" }}
           >
             <span className="text-[8px] uppercase tracking-[0.2em] text-[#7A6555]">{c.letter.label || "Save the Date"}</span>
           </div>
@@ -298,7 +300,7 @@ export function EnvelopePreview({ c, monogram }: { c: EnvelopeContent; monogram:
           <div className="absolute inset-0" style={{ background: "var(--env-fold)", opacity: 0.4, clipPath: "polygon(0 30%, 50% 62%, 0 100%)" }} />
           <div className="absolute inset-0" style={{ background: "var(--env-fold)", opacity: 0.4, clipPath: "polygon(100% 30%, 50% 62%, 100% 100%)" }} />
         </div>
-        <figcaption className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#8B6542]">Open · pattern inside</figcaption>
+        <figcaption className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#9C6B5A]">Open · pattern inside</figcaption>
       </figure>
     </div>
   )
@@ -307,7 +309,7 @@ export function EnvelopePreview({ c, monogram }: { c: EnvelopeContent; monogram:
 /** Realistic look: the same SVG artwork the guests see, closed and open. */
 function RealisticPreview({ c, monogram }: { c: EnvelopeContent; monogram: string }) {
   const vars = envelopeCssVars(c, monogram) as CSSProperties
-  const p = envPalette(safeColor(c.envelopeColor, "#E76A32"))
+  const p = envPalette(safeColor(c.envelopeColor, "#DDA59E"))
   const wax = safeColor(c.seal.color, "#8E2A35")
   const seal = (
     <span className="absolute left-1/2 top-[57%] z-20 aspect-square h-[24%] -translate-x-1/2 -translate-y-1/2">
@@ -324,7 +326,7 @@ function RealisticPreview({ c, monogram }: { c: EnvelopeContent; monogram: strin
   )
   const paperBack = <div className="absolute inset-0 rounded-[4px]" style={{ background: "var(--env-base)" }} />
   return (
-    <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#EADCCB] bg-[#F4EEE4] p-3" style={vars}>
+    <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#EED5CF] bg-[#F4EEE4] p-3" style={vars}>
       <figure className="text-center">
         <div className="relative mx-auto aspect-[3/2] w-full max-w-[220px] drop-shadow-[0_10px_14px_rgba(40,25,10,.22)]">
           {paperBack}
@@ -332,7 +334,7 @@ function RealisticPreview({ c, monogram }: { c: EnvelopeContent; monogram: strin
           <div className="absolute inset-x-0 top-0 h-[60%]"><FlapOuter p={p} /></div>
           {seal}
         </div>
-        <figcaption className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#8B6542]">Closed</figcaption>
+        <figcaption className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#9C6B5A]">Closed</figcaption>
       </figure>
       <figure className="text-center">
         <div className="relative mx-auto mt-[20%] aspect-[3/2] w-full max-w-[220px] drop-shadow-[0_10px_14px_rgba(40,25,10,.22)]">
@@ -346,13 +348,13 @@ function RealisticPreview({ c, monogram }: { c: EnvelopeContent; monogram: strin
           {/* letter peeking out */}
           <div
             className="absolute left-1/2 top-[-24%] flex h-[80%] w-[56%] -translate-x-1/2 justify-center rounded-sm pt-[6%] shadow"
-            style={{ background: /^#[0-9a-f]{6}$/i.test(c.letter.paperColor) ? c.letter.paperColor : "#FFF8EE" }}
+            style={{ background: /^#[0-9a-f]{6}$/i.test(c.letter.paperColor) ? c.letter.paperColor : "#FDF4F0" }}
           >
             <span className="text-[8px] uppercase tracking-[0.2em] text-[#7A6555]">{c.letter.label || "Save the Date"}</span>
           </div>
           <div className="absolute inset-0"><EnvelopeFront p={p} /></div>
         </div>
-        <figcaption className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#8B6542]">Open · inside</figcaption>
+        <figcaption className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-[#9C6B5A]">Open · inside</figcaption>
       </figure>
     </div>
   )
