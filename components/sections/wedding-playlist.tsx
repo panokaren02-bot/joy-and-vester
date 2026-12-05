@@ -28,10 +28,9 @@ const aboveTheBeyond = localFont({
   variable: "--font-above-beyond",
 })
 
-const OUTSIDE_TEXT = "var(--color-on-silk, #FFFFFF)"
-const OUTSIDE_TEXT_MUTED = "color-mix(in srgb, var(--color-on-silk, #FFFFFF) 88%, transparent)"
-const OUTSIDE_TITLE_SHADOW =
-  "0 2px 6px rgba(0, 0, 0, 0.28), 0 0 18px rgba(0, 0, 0, 0.12)"
+const OUTSIDE_TEXT = "#FFFFFF" // always white on the silk
+const OUTSIDE_TEXT_MUTED = "rgba(255, 255, 255, 0.92)"
+const OUTSIDE_TITLE_SHADOW = "0 1px 2px rgba(110, 48, 58, 0.55), 0 2px 10px rgba(110, 48, 58, 0.45), 0 0 26px rgba(110, 48, 58, 0.3)"
 
 const palette = {
   heading: "var(--color-welcome-navy)",
@@ -138,7 +137,7 @@ export function WeddingPlaylist() {
           {subtitle && (
             <p
               className={`font-goudy-italic ${ct.bodyLg} mx-auto mt-4 max-w-lg leading-relaxed px-2 sm:mt-5 md:mt-6`}
-              style={{ color: OUTSIDE_TEXT_MUTED }}
+              style={{ color: OUTSIDE_TEXT_MUTED, textShadow: OUTSIDE_TITLE_SHADOW }}
             >
               {subtitle}
             </p>

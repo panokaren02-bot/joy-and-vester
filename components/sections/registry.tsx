@@ -26,11 +26,10 @@ const aboveTheBeyond = localFont({
   variable: "--font-above-beyond",
 })
 
-const OUTSIDE_TEXT = "var(--color-on-silk, #FFFFFF)"
-const OUTSIDE_TEXT_MUTED = "color-mix(in srgb, var(--color-on-silk, #FFFFFF) 88%, transparent)"
-const OUTSIDE_TITLE_SHADOW =
-  "0 2px 6px rgba(0, 0, 0, 0.28), 0 0 18px rgba(0, 0, 0, 0.12)"
-const READABLE_SHADOW = "0 1px 3px rgba(0,0,0,0.55), 0 2px 10px rgba(0,0,0,0.35)"
+const OUTSIDE_TEXT = "#FFFFFF" // always white on the silk
+const OUTSIDE_TEXT_MUTED = "rgba(255, 255, 255, 0.92)"
+const OUTSIDE_TITLE_SHADOW = "0 1px 2px rgba(110, 48, 58, 0.55), 0 2px 10px rgba(110, 48, 58, 0.45), 0 0 26px rgba(110, 48, 58, 0.3)"
+const READABLE_SHADOW = "0 1px 2px rgba(110, 48, 58, 0.6), 0 2px 8px rgba(110, 48, 58, 0.45), 0 0 18px rgba(110, 48, 58, 0.3)"
 
 const outsideDividerLineStyle = {
   background:

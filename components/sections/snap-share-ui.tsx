@@ -25,10 +25,10 @@ export const aboveTheBeyond = localFont({
   variable: "--font-above-beyond",
 })
 
-export const OUTSIDE_TEXT = "var(--color-on-silk, #FFFFFF)"
-export const OUTSIDE_TEXT_MUTED = "color-mix(in srgb, var(--color-on-silk, #FFFFFF) 88%, transparent)"
-const OUTSIDE_TITLE_SHADOW = "0 2px 6px rgba(0, 0, 0, 0.28), 0 0 18px rgba(0, 0, 0, 0.12)"
-export const READABLE_SHADOW = "0 1px 3px rgba(0,0,0,0.55), 0 2px 10px rgba(0,0,0,0.35)"
+export const OUTSIDE_TEXT = "#FFFFFF" // always white on the silk
+export const OUTSIDE_TEXT_MUTED = "rgba(255, 255, 255, 0.92)"
+const OUTSIDE_TITLE_SHADOW = "0 1px 2px rgba(110, 48, 58, 0.55), 0 2px 10px rgba(110, 48, 58, 0.45), 0 0 26px rgba(110, 48, 58, 0.3)"
+export const READABLE_SHADOW = "0 1px 2px rgba(110, 48, 58, 0.6), 0 2px 8px rgba(110, 48, 58, 0.45), 0 0 18px rgba(110, 48, 58, 0.3)"
 
 export const palette = {
   body: "var(--color-welcome-text)",

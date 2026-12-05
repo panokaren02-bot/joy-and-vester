@@ -78,6 +78,9 @@ const base = (p: Partial<Backdrop> = {}): Backdrop => ({
 const SAMPLE_PHOTOS = Array.from({ length: 12 }, (_, i) => `/images/c${i + 1}.webp`)
 const HERO_DESKTOP = [1, 2, 3, 4, 5].map((n) => `/images/hero${n}-d.webp`)
 const HERO_MOBILE = [1, 2, 3, 4, 5].map((n) => `/images/hero${n}-m.webp`)
+/** Hero slideshow photos: landscape for desktop, portrait for phones */
+const HERO_PHOTOS = ["0344", "0545", "7592", "7575"].map((n) => `/gallery/IMG_${n}.jpg`)
+const HERO_PHOTOS_MOBILE = ["0594", "0030", "0444", "0183", "0329"].map((n) => `/gallery/IMG_${n}.jpg`)
 
 /** Loader screens: keep their current look (theme background) until changed. */
 export const DEFAULT_LOADER_BACKDROP: Backdrop = base({
@@ -90,8 +93,8 @@ export const DEFAULT_HERO_BACKDROP: Backdrop = base({
   type: "slideshow",
   marquee: { images: SAMPLE_PHOTOS, rows: 3, speed: "slow", alternate: true, tilt: false, gap: 10, rounded: false },
   slideshow: {
-    images: HERO_DESKTOP,
-    mobileImages: HERO_MOBILE,
+    images: HERO_PHOTOS,
+    mobileImages: HERO_PHOTOS_MOBILE,
     single: false,
     transition: "fade",
     seconds: 5,

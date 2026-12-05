@@ -41,9 +41,9 @@ const aboveTheBeyond = localFont({
   variable: "--font-above-beyond",
 })
 
-const OUTSIDE_TEXT = "var(--color-on-silk, #FFFFFF)"
-const OUTSIDE_TEXT_MUTED = "color-mix(in srgb, var(--color-on-silk, #FFFFFF) 88%, transparent)"
-const OUTSIDE_TITLE_SHADOW = "0 2px 6px rgba(0,0,0,0.28), 0 0 18px rgba(0,0,0,0.12)"
+const OUTSIDE_TEXT = "#FFFFFF" // always white on the silk
+const OUTSIDE_TEXT_MUTED = "rgba(255, 255, 255, 0.92)"
+const OUTSIDE_TITLE_SHADOW = "0 1px 2px rgba(110, 48, 58, 0.55), 0 2px 10px rgba(110, 48, 58, 0.45), 0 0 26px rgba(110, 48, 58, 0.3)"
 
 const palette = {
   body: "var(--color-welcome-text)",
@@ -565,22 +565,22 @@ export function GuestList() {
         {/* Subtitle block */}
         <div className="mx-auto mt-5 max-w-xl space-y-2 px-2 sm:mt-6 sm:space-y-3">
           {t.header.showIntro && (isOpenMode ? t.header.introOpen : t.header.introSearch) && (
-            <p className={`font-goudy-italic ${sectionType.textRelaxed}`} style={{ color: OUTSIDE_TEXT_MUTED }}>
+            <p className={`font-goudy-italic ${sectionType.textRelaxed}`} style={{ color: OUTSIDE_TEXT_MUTED, textShadow: OUTSIDE_TITLE_SHADOW }}>
               {isOpenMode ? t.header.introOpen : t.header.introSearch}
             </p>
           )}
           {t.header.showIntro && t.header.note && (
-            <p className={`font-goudy-italic ${sectionType.textRelaxed}`} style={{ color: OUTSIDE_TEXT_MUTED }}>
+            <p className={`font-goudy-italic ${sectionType.textRelaxed}`} style={{ color: OUTSIDE_TEXT_MUTED, textShadow: OUTSIDE_TITLE_SHADOW }}>
               {t.header.note}
             </p>
           )}
           {t.header.showDeadline && siteConfig.details.rsvp.deadline && (
-            <p className={`${cinzel.className} ${sectionType.text} font-semibold tracking-wide`} style={{ color: OUTSIDE_TEXT }}>
+            <p className={`${cinzel.className} ${sectionType.text} font-semibold tracking-wide`} style={{ color: OUTSIDE_TEXT, textShadow: OUTSIDE_TITLE_SHADOW }}>
               {t.header.deadlineLabel} {siteConfig.details.rsvp.deadline}
             </p>
           )}
           {t.header.showCoordinator && siteConfig.details.rsvp.coordinator && (
-            <p className={`${cinzel.className} ${sectionType.text} font-semibold tracking-wide`} style={{ color: OUTSIDE_TEXT }}>
+            <p className={`${cinzel.className} ${sectionType.text} font-semibold tracking-wide`} style={{ color: OUTSIDE_TEXT, textShadow: OUTSIDE_TITLE_SHADOW }}>
               Coordinator: {siteConfig.details.rsvp.coordinator}
               {siteConfig.details.rsvp.phone ? ` · ${siteConfig.details.rsvp.phone}` : ""}
             </p>

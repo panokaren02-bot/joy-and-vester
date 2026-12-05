@@ -68,12 +68,12 @@ export const DEFAULT_THEME: Theme = {
     border: "#B0726E", // Dusty rose
     onBackground: "#FFFFFF",
   },
-  silk: { enabled: true, color: "#C79288", speed: 8, scale: 0.9, rotation: 0.3, noise: 0 }, // dusty rose
+  silk: { enabled: true, color: "#F8C7CB", speed: 8, scale: 0.9, rotation: 0.3, noise: 0 }, // light envelope pink
   textSize: "default",
 }
 
 export const THEME_PRESETS: { id: string; label: string; colors: ThemeColors; silk: string }[] = [
-  { id: "blush-gold-foil", label: "Blush & Gold Foil", colors: DEFAULT_THEME.colors, silk: "#C79288" },
+  { id: "blush-gold-foil", label: "Blush & Gold Foil", colors: DEFAULT_THEME.colors, silk: "#F8C7CB" },
   {
     id: "blush-burgundy",
     label: "Blush & Burgundy",

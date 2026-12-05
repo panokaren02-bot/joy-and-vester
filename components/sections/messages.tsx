@@ -11,6 +11,7 @@ import {
   CardTitle,
   ContentCard,
   PrimaryButton,
+  READABLE_SHADOW,
   SectionHeader,
   aboveTheBeyond,
   cinzel,
@@ -185,10 +186,10 @@ export function Messages() {
 
           <div id="love-notes" className="scroll-mt-24">
             <div className="mb-4 text-center sm:mb-5">
-              <h3 className={`${cinzel.className} ${ct.cardTitle} font-semibold uppercase tracking-[0.12em] text-white`}>
+              <h3 className={`${cinzel.className} ${ct.cardTitle} font-semibold uppercase tracking-[0.12em] text-white`} style={{ textShadow: READABLE_SHADOW }}>
                 Notes from Loved Ones
               </h3>
-              <p className={`font-goudy-italic ${ct.body} mt-1 text-white/85`}>
+              <p className={`font-goudy-italic ${ct.body} mt-1 text-white/90`} style={{ textShadow: READABLE_SHADOW }}>
                 {messages.length > 0
                   ? `${messages.length} note${messages.length > 1 ? "s" : ""} of love — newest first`
                   : "Warm words from family and friends"}
