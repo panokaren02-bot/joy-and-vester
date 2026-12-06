@@ -12,6 +12,7 @@ import { DETAILS_TAB_GROUPS, DetailsEditor } from "@/components/site-content/det
 import { LoveStoryEditor } from "@/components/site-content/love-story-editor"
 import { RSVP_TAB_GROUPS, RsvpEditor } from "@/components/site-content/rsvp-editor"
 import { RegistryEditor } from "@/components/site-content/registry-editor"
+import { FaqEditor } from "@/components/site-content/faq-editor"
 import { PlaylistEditor } from "@/components/site-content/playlist-editor"
 import { PlaceholderBar } from "@/components/site-content/placeholder-bar"
 import { SnapShareEditor } from "@/components/site-content/snap-share-editor"
@@ -253,6 +254,8 @@ export function SiteContentEditor() {
               <DetailsEditor values={current} onChange={setGroup} />
             ) : active === "registry" ? (
               <RegistryEditor value={current.registry} onChange={(v) => setGroup("registry", v)} />
+            ) : active === "faq" ? (
+              <FaqEditor value={current.faq} onChange={(v) => setGroup("faq", v)} />
             ) : active === "entourage" ? (
               <EntourageEditor value={current.entourage} onChange={(v) => setGroup("entourage", v)} />
             ) : active === "timeline" ? (

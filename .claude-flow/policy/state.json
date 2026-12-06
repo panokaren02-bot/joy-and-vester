@@ -565,10 +565,50 @@
         "policyHash": "sha256:00b63b2f746eb8b9095bbd5e1dbae4ddd74fd92a6740b72f59f4069fbfda4737"
       },
       "hash": "sha256:481416cbcde33f203fe662bf22d817b79eee4fbf383c1ee7ac8aedb573b83966"
+    },
+    {
+      "payload": {
+        "receiptId": "sha256:cd7389ccf810b70cf2aab336ff5620ebc33b77426ee2562db2a35305a86e7890",
+        "previousReceiptHash": "sha256:481416cbcde33f203fe662bf22d817b79eee4fbf383c1ee7ac8aedb573b83966",
+        "sequence": 14,
+        "issuedAt": 1796477887282,
+        "request": {
+          "identity": {
+            "id": "legacy-cli",
+            "type": "legacy"
+          },
+          "action": {
+            "type": "mcp.tool.call",
+            "resource": "hooks_intelligence_verified-ingest",
+            "tool": "hooks_intelligence_verified-ingest",
+            "server": "ruflo",
+            "network": false,
+            "destructive": false
+          },
+          "context": {
+            "metadata": {
+              "inputDigest": "sha256:b72ed13cb525af2592de7b88e763277fa14592edc468666510c59a8cf02dd505"
+            },
+            "now": 1796477887282
+          },
+          "requestId": "c992f51f-f65e-4b91-ad69-157cd6f6a1f6"
+        },
+        "decision": {
+          "requestId": "c992f51f-f65e-4b91-ad69-157cd6f6a1f6",
+          "outcome": "allowed",
+          "enforcedOutcome": "allowed",
+          "mode": "legacy",
+          "reason": "legacy-default-allow",
+          "matchedRules": [],
+          "obligations": []
+        },
+        "policyHash": "sha256:00b63b2f746eb8b9095bbd5e1dbae4ddd74fd92a6740b72f59f4069fbfda4737"
+      },
+      "hash": "sha256:3bcf26ff526dcff5ed78197e6c46149b8e483f387c147ff680fe12db4476f6da"
     }
   ],
   "migratedAt": 1796106027809,
   "migratedFrom": "pre-ADR-324; capabilities=.swarm/memory.db",
-  "ledgerLength": 14,
-  "ledgerHead": "sha256:481416cbcde33f203fe662bf22d817b79eee4fbf383c1ee7ac8aedb573b83966"
+  "ledgerLength": 15,
+  "ledgerHead": "sha256:3bcf26ff526dcff5ed78197e6c46149b8e483f387c147ff680fe12db4476f6da"
 }

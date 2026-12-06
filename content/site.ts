@@ -5,6 +5,7 @@ import { DEFAULT_COUPLE_VIDEO, DEFAULT_PREWEDDING_FILM } from "@/lib/video-conte
 import { DEFAULT_GALLERY } from "@/lib/gallery-content"
 import { DEFAULT_RSVP } from "@/lib/rsvp-content"
 import { DEFAULT_REGISTRY } from "@/lib/registry-content"
+import { DEFAULT_FAQ } from "@/lib/faq-content"
 import { DEFAULT_DECORATIONS } from "@/lib/decorations"
 import { DEFAULT_PLAYLIST } from "@/lib/playlist-content"
 import { DEFAULT_SNAP_SHARE } from "@/lib/snap-share-content"
@@ -96,6 +97,8 @@ export const siteConfig = {
   },
   // Gift Registry section — edit in dashboard → Page Content → Gift Registry
   registry: DEFAULT_REGISTRY,
+  // FAQ section — edit in dashboard → Page Content → FAQ
+  faq: DEFAULT_FAQ,
   // (old fixed QR entries — replaced by `registry.methods`, kept for older code)
   giftRegistry: {
     QR_1:{

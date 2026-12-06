@@ -40,6 +40,7 @@ export const GROUP_INFO: Record<string, { label: string; hint?: string }> = {
   details: { label: "RSVP", hint: "Deadline and coordinator" },
   rsvp: { label: "RSVP section", hint: "Mode and texts" },
   registry: { label: "Gift Registry", hint: "Header, QR codes, accounts, closing" },
+  faq: { label: "FAQ", hint: "Questions and answers, links, contact number" },
   playlist: { label: "Playlist", hint: "Spotify or YouTube songs" },
   snapShare: { label: "Snap & Share", hint: "Hashtags, upload, steps, tips, sharing" },
   accommodation: { label: "Accommodation", hint: "Show/hide, chapters, hotels, photos" },

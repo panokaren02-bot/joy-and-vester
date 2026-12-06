@@ -31,6 +31,13 @@ export const PLACEHOLDERS: { token: string; label: string; value: (c: unknown) =
   { token: "ceremonyTime", label: "Ceremony time", value: (c) => get(c, "ceremony.time") },
   { token: "guestsTime", label: "Guests' arrival time", value: (c) => get(c, "ceremony.guestsTime") },
   { token: "rsvpDeadline", label: "RSVP deadline", value: (c) => get(c, "details.rsvp.deadline") },
+  { token: "rsvpCoordinator", label: "RSVP coordinator", value: (c) => get(c, "details.rsvp.coordinator") },
+  { token: "ceremonyDate", label: "Ceremony date", value: (c) => get(c, "ceremony.date") },
+  { token: "ceremonyDay", label: "Ceremony day", value: (c) => get(c, "ceremony.day") },
+  { token: "ceremonyLocation", label: "Ceremony location", value: (c) => get(c, "ceremony.location") },
+  { token: "ceremonyVenue", label: "Ceremony address", value: (c) => get(c, "ceremony.venue") },
+  { token: "dressCode", label: "Dress code theme", value: (c) => get(c, "dressCode.theme") },
+  { token: "dressNote", label: "Dress code note", value: (c) => get(c, "dressCode.note") },
 ]
 
 const TOKEN_RE = new RegExp(`\\{(${PLACEHOLDERS.map((p) => p.token).join("|")})\\}`, "gi")
